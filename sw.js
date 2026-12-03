@@ -1,6 +1,6 @@
 // Cache hors ligne + notifications de rappel.
-const CACHE = 'mon-cycle-v0.3';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'mon-cycle-v0.3b';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192-v3.png', './icon-512-v3.png', './apple-touch-icon-v3.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Mon cycle', { body: d.body || 'Pensez à noter vos observations du jour.', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'rappel', data: { url: './' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Mon cycle', { body: d.body || 'Pensez à noter vos observations du jour.', icon: 'icon-192-v3.png', badge: 'icon-192-v3.png', tag: d.tag || 'rappel', data: { url: './' } }));
 });
 // Toucher la notification ouvre l'application
 self.addEventListener('notificationclick', e => {

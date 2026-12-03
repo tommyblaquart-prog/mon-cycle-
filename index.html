@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mon cycle">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
+<link rel="icon" href="icon-192-v3.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1384,7 +1384,7 @@ document.addEventListener('click', e => {
     case 'reset': confirmReset = true; return render();
     case 'push': enablePush(); return;
     case 'copycode': case 'copywf': { const ta = $(act === 'copycode' ? '#pushCodeArea' : '#wfArea'); const txt = ta.value; const done = () => toast(act === 'copycode' ? 'Code copié' : 'Fichier copié'); try { navigator.clipboard.writeText(txt).then(done, () => { ta.hidden = false; ta.select(); toast('Sélectionnez et copiez le texte'); }); } catch (err) { ta.hidden = false; ta.select(); } return; }
-    case 'testnotif': navigator.serviceWorker.ready.then(reg => reg.showNotification('Mon cycle', { body: 'Notification d\'essai 🌸', icon: 'icon-192.png', tag: 'test' })).then(() => toast('Notification envoyée'), () => toast('Impossible d\'afficher la notification')); return;
+    case 'testnotif': navigator.serviceWorker.ready.then(reg => reg.showNotification('Mon cycle', { body: 'Notification d\'essai 🌸', icon: 'icon-192-v3.png', tag: 'test' })).then(() => toast('Notification envoyée'), () => toast('Impossible d\'afficher la notification')); return;
     case 'reset2': S = null; obStep = 0; ob = null; confirmReset = false; try { localStorage.removeItem(KEY); } catch (err) { } memStore = null; render(); return;
     case 'askdel': confirmDel = b.dataset.start; return render();
     case 'delcycle': S.cycles = S.cycles.filter(x => x.startDate !== b.dataset.start); confirmDel = null; save(); render(); toast('Début de cycle retiré'); return;
