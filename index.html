@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mon cycle">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -114,7 +114,7 @@ button{cursor:pointer}
 .tempbox input:focus{outline:none;border-color:var(--pri)}
 .round{width:56px;height:56px;border-radius:50%;border:0;background:var(--priSoft);color:var(--pri2);font-size:26px;font-weight:800}
 .field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.field input[type=time],.field input[type=date],.field input[type=text]{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surf2);font-size:16px;min-height:44px}
+.field select,.field input[type=time],.field input[type=date],.field input[type=text]{color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surf2);font-size:16px;min-height:44px}
 textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--surf2);font-size:16px;resize:vertical}
 .hint{font-size:14px;color:var(--ink2);margin:8px 0 0}
 .err{color:var(--ld6);font-weight:700;font-size:14px;margin-top:8px}
@@ -173,6 +173,13 @@ details.acc p,details.acc ol,details.acc ul{margin:4px 0 12px;font-size:15px;col
 .tbl th{text-align:left;color:var(--ink2);font-weight:800;padding:6px 4px;border-bottom:1px solid var(--line)}
 .tbl td{padding:8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
 .scroll{overflow-x:auto}
+.fw{border:2.5px solid var(--rose);background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 12%,var(--surf)),var(--surf))}
+.fwdates{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.35;margin:8px 0 0}.fwdates b{color:var(--rose)}.fwdates .tbd{color:var(--ink2);font-weight:600;font-style:italic}
+.fwpill{background:var(--rose);color:#fff}.fwpill.fermee,.fwpill.nonconfirmee{background:var(--surf2);color:var(--ink2)}.fwpill.avenir{background:var(--pri2);color:#fff}
+.fwbar{display:flex;gap:10px;align-items:center;border:2px solid var(--rose);border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:15px;background:color-mix(in srgb,var(--rose) 9%,var(--surf))}.fwbar b{color:var(--rose)}
+.fwdot{width:14px;height:14px;border-radius:4px;border:2.5px solid var(--rose);background:color-mix(in srgb,var(--rose) 18%,transparent);flex:none}
+.codebox{width:100%;min-height:90px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surf2);color:var(--ink);word-break:break-all}
+.steps-ol{padding-left:20px;margin:8px 0}.steps-ol li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -673,6 +680,7 @@ function viewHome(an) {
     </div>
     <ul class="why">${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
   </section>
+  ${fertileCard(c, an)}
   <section class="card chartcard"><div class="row"><h2 class="sp">Ma courbe</h2><button class="link" data-tab="chart">Agrandir</button></div>${chartSVG(c, an, { pop: homePop })}${LEGEND()}</section>
   ${alerts.join('')}
   <section class="card">
@@ -688,6 +696,46 @@ function viewHome(an) {
   </section>
   ${an.nextPeriod && !c.pregnancy ? `<section class="card"><div class="row"><div class="sp"><h3>Prochaines règles</h3><p class="muted small" style="margin:4px 0 0">Estimation indicative vers le ${esc(fmtLong(an.nextPeriod))}, d'après ${an.cycles.filter(x => x.finished).length ? 'vos cycles passés' : 'un cycle moyen de 28 jours'}. Jamais utilisable pour la contraception.</p></div></div></section>` : ''}
   `;
+}
+
+
+// ===== Fenêtre fertile =====
+// Renvoie { s, e, sDate, eDate, confirmed, state, est } : indices 0-based, e = soir de fermeture (ou null)
+function fertileWindow(c, an) {
+  const s = c.fertileStart;
+  const sDate = D.add(c.start, s);
+  const confirmed = c.closeIdx != null;
+  const e = confirmed ? c.closeIdx : null;
+  let est = null;
+  if (!confirmed && !c.finished) {
+    const past = an.cycles.filter(x => x.index < c.index && x.closeIdx != null).slice(-6);
+    if (past.length) { const m = Math.round(past.reduce((a, x) => a + x.closeIdx, 0) / past.length); est = Math.max(m, c.lastIdx, s + 1); }
+  }
+  let state;
+  if (confirmed) state = c.lastIdx > e ? 'fermee' : 'soir';
+  else if (c.finished) state = 'nonconfirmee';
+  else state = c.lastIdx < s ? 'avenir' : 'ouverte';
+  return { s, e, sDate, eDate: e != null ? D.add(c.start, e) : null, confirmed, state, est, estDate: est != null ? D.add(c.start, est) : null };
+}
+const fmtDay = d => new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(D.parse(d));
+function fwBar(c, an) {
+  const w = fertileWindow(c, an);
+  const lab = c.objective === 'concevoir' ? 'Période fertile' : 'Fenêtre fertile';
+  return `<div class="fwbar"><span class="fwdot"></span><span>${lab} : du <b>${esc(fmtDay(w.sDate))}</b> au ${w.confirmed ? `<b>${esc(fmtDay(w.eDate))}</b> au soir` : '<b>(fin à confirmer)</b>'}</span></div>`;
+}
+function fertileCard(c, an) {
+  const w = fertileWindow(c, an);
+  const lab = c.objective === 'concevoir' ? 'Période fertile' : 'Fenêtre fertile';
+  const badge = { avenir: 'à venir', ouverte: 'en cours', soir: 'se ferme ce soir', fermee: 'terminée', nonconfirmee: 'non confirmée' }[w.state];
+  const startTxt = `${w.state === 'avenir' && !c.startBySign ? 'au plus tard le ' : ''}<b>${esc(fmtDay(w.sDate))}</b>`;
+  const endTxt = w.confirmed ? `<b>${esc(fmtDay(w.eDate))}</b> au soir` : `<b class="tbd">fin à confirmer</b>`;
+  const sub = w.confirmed ? `Fermée par le double contrôle (glaire + température). Infertile à partir du soir du ${esc(fmtDay(w.eDate))}.`
+    : w.est != null ? `Fin estimée vers le ${esc(fmtDay(w.estDate))} d'après vos cycles précédents — seule la courbe et la glaire la confirmeront.`
+    : 'La fin sera confirmée par la montée de température et le Jour Sommet.';
+  const why = c.startBySign ? 'Ouverte dès le premier signe de glaire ou d\'humidité.' : ({ 'cinq-jours': 'Début : règle des 5 jours.', 'moins-8': 'Début : règle « moins 8 ».', 'moins-8-precoce': 'Début : règle « moins 8 ».', 'premier-cycle': 'Premier cycle : fertile dès le 1er jour par prudence.', 'sans-ovulation': 'Cycle précédent sans ovulation confirmée : fertile dès le 1er jour.', 'post-partum': 'Post-partum : fertile dès le 1er jour par prudence.' }[c.preRule] || '');
+  return `<section class="card fw"><div class="row"><h2 class="sp">${lab}</h2><span class="pill fwpill ${w.state}">${badge}</span></div>
+    <p class="fwdates">du ${startTxt}<br>au ${endTxt}</p>
+    <p class="muted small" style="margin:6px 0 0">${sub} ${esc(why)}</p></section>`;
 }
 
 // ===== Courbe =====
@@ -723,6 +771,24 @@ function chartSVG(c, an, opts = {}) {
   for (let v = Math.ceil(lo * 10) / 10; v <= hi + 1e-9; v = Math.round((v + 0.1) * 10) / 10)
     g += `<line x1="0" x2="${svgW}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.round(v * 10) % 5 === 0 ? 1.2 : .6}" opacity=".9"/>`;
   if (hlIdx >= 0 && hlIdx < ncol) g += `<rect x="${hlIdx * W + 1}" y="${top}" width="${W - 2}" height="${TH}" fill="none" stroke="var(--pri2)" stroke-width="2" rx="6"/>`;
+  // Cadre de la fenêtre fertile
+  {
+    const w = fertileWindow(c, an);
+    if (w.s < ncol) {
+      const endK = w.confirmed ? w.e : (w.est != null ? Math.min(w.est, ncol - 1) : ncol - 1);
+      const x0 = w.s * W + 1.5, x1 = (endK + 1) * W - 1.5, yb = top + TH + rows[0][1];
+      const open = !w.confirmed;
+      g += `<rect x="${x0}" y="${top - 1}" width="${x1 - x0}" height="${yb - top + 1}" rx="9" fill="var(--rose)" fill-opacity=".10" stroke="var(--rose)" stroke-width="3"${open ? ' stroke-dasharray="9 5"' : ''}/>`;
+      const short = c.objective === 'concevoir' ? 'Période fertile' : 'Fenêtre fertile';
+      const lh = compact ? 16 : 19, fs = compact ? 10 : 11, cw = compact ? 6.2 : 6.8;
+      const tag = (txt, xl) => { const tw = cw * txt.length + 14; return `<rect x="${xl}" y="${top + 4}" width="${tw}" height="${lh}" rx="8" fill="var(--rose)"/><text x="${xl + tw / 2}" y="${top + 4 + lh - (compact ? 4.5 : 5.5)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#fff">${esc(txt)}</text>`; };
+      const twS = cw * short.length + 14;
+      if (x1 - x0 > twS + 8) {
+        g += tag(short, x0 + 4);
+        if (x1 - x0 > 2 * twS + 60) g += tag(short, x1 - 4 - twS);
+      }
+    }
+  }
   const rise = c.rise;
   if (rise) {
     const x1 = Math.min(...rise.covIdx) * W + 3, endK = c.closeIdx != null ? c.closeIdx : Math.min(c.lastIdx, rise.pth + 3);
@@ -776,7 +842,7 @@ function chartSVG(c, an, opts = {}) {
 }
 function applyScroll(root = document) { root.querySelectorAll('.chartscroll[data-scroll]').forEach(sc => { sc.scrollLeft = +sc.dataset.scroll; }); }
 const LEGEND = () => `<div class="legend">${Object.values(PH).map(([l, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join('')}</div>
-  <div class="legend" style="margin-top:8px"><span><i style="background:var(--st-fert)"></i>Fertile</span><span><i style="background:var(--st-tres)"></i>Très fertile</span><span><i style="background:var(--st-inf)"></i>Infertile</span><span><i style="background:var(--st-att)"></i>À compléter</span><span><i style="border:2px dashed var(--pri2)"></i>Ligne de base</span></div>`;
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--st-fert)"></i>Fertile</span><span><i style="background:var(--st-tres)"></i>Très fertile</span><span><i style="background:var(--st-inf)"></i>Infertile</span><span><i style="background:var(--st-att)"></i>À compléter</span><span><i style="border:2px dashed var(--pri2)"></i>Ligne de base</span><span><i style="border:2.5px solid var(--rose);background:color-mix(in srgb,var(--rose) 15%,transparent)"></i>Fenêtre fertile</span></div>`;
 
 function viewChart(an) {
   if (!an.cycles.length) return '<h1>Courbe</h1><p class="muted">Aucun cycle pour l\'instant.</p>';
@@ -794,6 +860,7 @@ function viewChart(an) {
   <div class="cnav"><button class="x" data-act="cprev" aria-label="Cycle précédent" ${chartCi === 0 ? 'disabled style="opacity:.35"' : ''}>${IC.l}</button>
   <div class="sp" style="text-align:center"><h1 style="font-size:28px">Cycle ${c.number}</h1><div class="muted small">${esc(fmtShort(c.start))} – ${c.finished ? esc(fmtShort(c.end)) : 'aujourd\'hui'}</div></div>
   <button class="x" data-act="cnext" aria-label="Cycle suivant" ${chartCi === an.cycles.length - 1 ? 'disabled style="opacity:.35"' : ''}>${IC.r}</button></div>
+  ${fwBar(c, an)}
   ${chartSVG(c, an)}
   ${LEGEND()}
   <p class="hint">Touchez une colonne pour voir ou corriger le jour. Les points creux entre parenthèses sont exclus du calcul.</p>
@@ -852,6 +919,7 @@ function viewSettings(an) {
     ${chips('set-route', [['buccale', 'Buccale'], ['vaginale', 'Vaginale'], ['rectale', 'Rectale']], st.route)}
     <div class="field"><label for="usual">Heure habituelle de mesure</label><input type="time" id="usual" value="${esc(st.usualTime || '06:30')}"></div>
   </section>
+  ${remCard()}
   <section class="card"><h2>Observations</h2>
     <div class="field"><span>Palpation du col<br><span class="tiny muted">Conseillée après quelques cycles d'expérience</span></span><label class="switch"><input type="checkbox" id="optCervix" ${st.cervixEnabled ? 'checked' : ''} aria-label="Palpation du col"><span></span></label></div>
     <div class="field"><span>Suivi des rapports</span><label class="switch"><input type="checkbox" id="optSex" ${st.intercourseEnabled ? 'checked' : ''} aria-label="Suivi des rapports"><span></span></label></div>
@@ -869,14 +937,137 @@ function viewSettings(an) {
   </section>
   <section class="card"><h2>Aide</h2>
     <details class="acc"><summary>Installer sur l'iPhone</summary><ol><li>Ouvrir l'adresse de l'application dans <b>Safari</b>.</li><li>Toucher le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisir <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Toujours ouvrir l'application depuis cette icône : c'est là que les données sont conservées.</li></ol></details>
-    <details class="acc"><summary>Recevoir un rappel chaque jour</summary><ol><li>Ouvrir l'app <b>Raccourcis</b> → onglet <b>Automatisation</b> → <b>+</b>.</li><li>Choisir <b>Heure de la journée</b>, régler l'heure (par ex. 7 h 00), <b>Quotidiennement</b>, <b>Exécuter immédiatement</b>.</li><li>Ajouter l'action <b>Ouvrir l'URL</b> avec l'adresse de l'application (ou <b>Afficher une notification</b> « Ma température »).</li><li>Faire de même à 21 h pour la glaire, si vous le souhaitez.</li></ol></details>
+    <details class="acc"><summary>Rappel de secours avec l'app Raccourcis</summary><ol><li>Ouvrir l'app <b>Raccourcis</b> → onglet <b>Automatisation</b> → <b>+</b>.</li><li>Choisir <b>Heure de la journée</b>, régler l'heure (par ex. 7 h 00), <b>Quotidiennement</b>, <b>Exécuter immédiatement</b>.</li><li>Ajouter l'action <b>Ouvrir l'URL</b> avec l'adresse de l'application (ou <b>Afficher une notification</b> « Ma température »).</li><li>Faire de même à 21 h pour la glaire, si vous le souhaitez.</li></ol></details>
     <details class="acc"><summary>Comment l'application calcule</summary>
       <p><b>Température :</b> une montée est validée quand 3 températures consécutives dépassent les 6 précédentes, la 3e d'au moins 0,20 °C. Sinon, il faut une 4e température haute, ou une seule retombée est tolérée si la dernière atteint +0,20 °C.</p>
       <p><b>Jour Sommet (JS) :</b> dernier jour de glaire crémeuse ou filante, suivi d'un jour sans glaire fertile. Il est confirmé par 3 jours sans glaire fertile.</p>
       <p><b>Fin de la fenêtre :</b> le soir du jour où les deux conditions sont réunies : JS + 3 jours, et 3 températures hautes après le JS. Sans JS exploitable, il faut 5 températures hautes.</p>
       <p><b>Début de la fenêtre :</b> ce qui arrive en premier : le 6e jour (règle des 5 jours), ou, après 12 cycles, la 1re température haute la plus précoce moins 8, ou le premier signe d'humidité ou de glaire.</p>
       <p><b>Test du verre d'eau :</b> en cas de doute, la glaire fertile s'agglutine et coule dans un verre d'eau, contrairement aux pertes ou au sperme qui se dissolvent.</p></details>
-    <details class="acc"><summary>À propos</summary><p>Cette application aide à appliquer la symptothermie (Sensiplan et « La Symptothermie complète »). Elle n'est pas un dispositif médical. La fiabilité contraceptive dépend de la rigueur des observations ; l'accompagnement d'une conseillère est recommandé pendant les premiers cycles. Version de test 0.2.</p></details>
+    <details class="acc"><summary>À propos</summary><p>Cette application aide à appliquer la symptothermie (Sensiplan et « La Symptothermie complète »). Elle n'est pas un dispositif médical. La fiabilité contraceptive dépend de la rigueur des observations ; l'accompagnement d'une conseillère est recommandé pendant les premiers cycles. Version de test 0.3.</p></details>
+  </section>`;
+}
+
+
+// ===== Rappels (Web Push via GitHub Actions, gratuit) =====
+let pushCode = null, pushErr = null, pushBusy = false;
+const isStandalone = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), ch => ch.charCodeAt(0));
+function remCfg() {
+  const st = S.settings;
+  if (!st.rem) st.rem = { am: Math.max(4, Math.min(12, parseInt((st.usualTime || '07:00').slice(0, 2), 10) || 7)), pmOn: true, pm: 21 };
+  return st.rem;
+}
+function remMessages() {
+  const r = remCfg(), out = [{ h: r.am, t: '🌡️ Ma température', b: 'Avant de vous lever : prenez et notez votre température.', g: 'am' }];
+  if (r.pmOn) out.push({ h: r.pm, t: '💧 Ma journée', b: 'Notez la glaire et les observations du jour (quelques secondes).', g: 'pm' });
+  return out;
+}
+async function enablePush() {
+  pushErr = null;
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+    pushErr = isStandalone() ? 'Notifications non disponibles : mettez à jour iOS (16.4 minimum).' : 'Ouvrez l\'application depuis son icône sur l\'écran d\'accueil (pas depuis Safari), puis réessayez.';
+    return render();
+  }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { pushErr = 'Notifications refusées. Pour les autoriser : Réglages de l\'iPhone → Notifications → Mon cycle.'; return render(); }
+  pushBusy = true; render();
+  try {
+    let kp = S.settings.vapid;
+    if (!kp) {
+      const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);
+      const pub = b64u(await crypto.subtle.exportKey('raw', k.publicKey));
+      const priv = (await crypto.subtle.exportKey('jwk', k.privateKey)).d;
+      kp = S.settings.vapid = { pub, priv }; save();
+    }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) { const cur = sub.options && sub.options.applicationServerKey; if (cur && b64u(cur) !== kp.pub) { await sub.unsubscribe(); sub = null; } }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(kp.pub) });
+    S.settings.pushSub = sub.toJSON(); save();
+    buildPushCode();
+    toast('Notifications autorisées');
+  } catch (err) { pushErr = 'Échec de l\'abonnement : ' + (err && err.message || err); }
+  pushBusy = false; render();
+}
+function buildPushCode() {
+  const st = S.settings; if (!st.pushSub || !st.vapid) { pushCode = null; return; }
+  const sub = { endpoint: st.pushSub.endpoint, keys: st.pushSub.keys };
+  pushCode = JSON.stringify({ sub, pub: st.vapid.pub, priv: st.vapid.priv, s: location.protocol === 'https:' ? location.origin : 'mailto:rappel@example.com', r: remMessages() });
+}
+const WORKFLOW = `name: Rappel quotidien
+on:
+  schedule:
+    - cron: '7 2-21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rappel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer le rappel
+        env:
+          RAPPEL: \${{ secrets.RAPPEL }}
+          MANUEL: \${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          npm install --no-save --silent web-push@3
+          cat > rappel.cjs <<'FIN'
+          const wp = require('web-push');
+          if (!process.env.RAPPEL) { console.log('Secret RAPPEL manquant'); process.exit(1); }
+          const c = JSON.parse(process.env.RAPPEL);
+          const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', day: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+          const h = +p.hour, manuel = process.env.MANUEL === 'true';
+          const msgs = manuel ? [{ t: 'Mon cycle', b: 'Test réussi : vos rappels fonctionnent 🌸', g: 'test' }] : c.r.filter(m => m.h === h);
+          console.log('Heure de Paris :', h, '- rappels à envoyer :', msgs.length);
+          if (!manuel && p.day === '01' && c.r[0] && c.r[0].h === h) require('fs').writeFileSync('keepalive', '1');
+          wp.setVapidDetails(c.s, c.pub, c.priv);
+          (async () => {
+            for (const m of msgs) {
+              try { await wp.sendNotification(c.sub, JSON.stringify({ title: m.t, body: m.b, tag: m.g }), { TTL: 6 * 3600, urgency: 'high' }); console.log('Envoyé :', m.t); }
+              catch (e) { console.log('Erreur', e.statusCode, e.body || e.message); if (e.statusCode === 404 || e.statusCode === 410) console.log('Abonnement expiré : réactivez les rappels dans l application et recopiez le code.'); process.exitCode = 1; }
+            }
+          })();
+          FIN
+          node rappel.cjs
+      - name: Garder le rappel actif (1 fois par mois)
+        run: |
+          if [ -f keepalive ]; then
+            git config user.name "rappel-bot"
+            git config user.email "rappel-bot@users.noreply.github.com"
+            git commit --allow-empty -m "Rappel : maintien mensuel"
+            git push
+          fi
+`;
+function remCard() {
+  const r = remCfg(), st = S.settings;
+  if (st.pushSub && !pushCode) buildPushCode();
+  const hours = (from, to, v) => Array.from({ length: to - from + 1 }, (_, i) => from + i).map(h => `<option value="${h}" ${h === v ? 'selected' : ''}>${h} h</option>`).join('');
+  const repo = location.host.endsWith('github.io') ? `https://github.com/${location.host.split('.')[0]}/${location.pathname.split('/')[1] || ''}` : 'votre dépôt GitHub';
+  return `<section class="card"><h2>Rappels quotidiens</h2>
+    <div class="field"><label for="remAm">Rappel du matin (température)</label><select id="remAm">${hours(4, 12, r.am)}</select></div>
+    <div class="field"><span>Rappel du soir (glaire)</span><label class="switch"><input type="checkbox" id="remPmOn" ${r.pmOn ? 'checked' : ''} aria-label="Rappel du soir"><span></span></label></div>
+    ${r.pmOn ? `<div class="field"><label for="remPm">Heure du soir</label><select id="remPm">${hours(16, 22, r.pm)}</select></div>` : ''}
+    ${!st.pushSub ? `<p class="muted small">L'iPhone vous demandera l'autorisation d'afficher des notifications.</p>
+      <button class="btn full" data-act="push" ${pushBusy ? 'disabled' : ''}>${pushBusy ? 'Activation…' : '🔔 Activer les notifications'}</button>`
+      : `<p class="small"><b>✓ Notifications autorisées sur cet iPhone.</b> Dernière étape (une seule fois) : relier les rappels à GitHub, qui les enverra chaque jour gratuitement.</p>
+      <details class="acc" open><summary>Relier à GitHub (5 minutes)</summary>
+      <ol class="steps-ol small">
+        <li>Touchez <b>Copier le code</b> ci-dessous.</li>
+        <li>Dans Safari (connecté à GitHub, site pour ordinateur), ouvrez <b>${esc(repo)}</b> → <b>Settings</b> → <b>Secrets and variables</b> → <b>Actions</b> → <b>New repository secret</b>.</li>
+        <li>Name : <b>RAPPEL</b> — Secret : collez le code → <b>Add secret</b>.</li>
+        <li>Revenez ici, touchez <b>Copier le fichier de rappel</b>.</li>
+        <li>Sur la page du dépôt : <b>Add file</b> → <b>Create new file</b>. Nom : <b>.github/workflows/rappel.yml</b>, collez le contenu → <b>Commit changes</b>.</li>
+        <li>Testez : onglet <b>Actions</b> → <b>Rappel quotidien</b> → <b>Run workflow</b>. Une notification arrive en moins d'une minute.</li>
+      </ol>
+      <textarea readonly class="codebox" id="pushCodeArea" aria-label="Code secret des rappels">${esc(pushCode || '')}</textarea>
+      <div class="row"><button class="btn sm" data-act="copycode">Copier le code</button><button class="btn ghost sm" data-act="copywf">Copier le fichier de rappel</button></div>
+      <textarea readonly class="codebox" id="wfArea" hidden>${esc(WORKFLOW)}</textarea>
+      <p class="hint">Ce code ne contient aucune donnée de cycle : seulement l'adresse de notification de votre iPhone et une clé. Si vous changez l'heure des rappels, recopiez le code dans le secret RAPPEL (bouton « Update secret »).</p>
+      </details>
+      <div class="row"><button class="btn line sm" data-act="testnotif">Notification d'essai</button><button class="btn line sm" data-act="push">Réactiver</button></div>`}
+    ${pushErr ? `<div class="alert rose" style="margin-top:10px">${esc(pushErr)}</div>` : ''}
   </section>`;
 }
 
@@ -1191,6 +1382,9 @@ document.addEventListener('click', e => {
     case 'copy': { const ta = $('#exportArea'); try { navigator.clipboard.writeText(ta.value).then(() => toast('Copié'), () => { ta.select(); toast('Sélectionné : copiez-le'); }); } catch (err) { ta.select(); } return; }
     case 'demo': S = demoState(); save(); chartCi = null; calMonth = null; view = 'home'; render(); toast('Données de démonstration chargées'); return;
     case 'reset': confirmReset = true; return render();
+    case 'push': enablePush(); return;
+    case 'copycode': case 'copywf': { const ta = $(act === 'copycode' ? '#pushCodeArea' : '#wfArea'); const txt = ta.value; const done = () => toast(act === 'copycode' ? 'Code copié' : 'Fichier copié'); try { navigator.clipboard.writeText(txt).then(done, () => { ta.hidden = false; ta.select(); toast('Sélectionnez et copiez le texte'); }); } catch (err) { ta.hidden = false; ta.select(); } return; }
+    case 'testnotif': navigator.serviceWorker.ready.then(reg => reg.showNotification('Mon cycle', { body: 'Notification d\'essai 🌸', icon: 'icon-192.png', tag: 'test' })).then(() => toast('Notification envoyée'), () => toast('Impossible d\'afficher la notification')); return;
     case 'reset2': S = null; obStep = 0; ob = null; confirmReset = false; try { localStorage.removeItem(KEY); } catch (err) { } memStore = null; render(); return;
     case 'askdel': confirmDel = b.dataset.start; return render();
     case 'delcycle': S.cycles = S.cycles.filter(x => x.startDate !== b.dataset.start); confirmDel = null; save(); render(); toast('Début de cycle retiré'); return;
@@ -1201,6 +1395,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'usual') { S.settings.usualTime = e.target.value; save(); toast('Heure enregistrée'); }
   if (e.target.id === 'optCervix') { S.settings.cervixEnabled = e.target.checked; save(); }
   if (e.target.id === 'optSex') { S.settings.intercourseEnabled = e.target.checked; save(); }
+  if (e.target.id === 'remAm' || e.target.id === 'remPm' || e.target.id === 'remPmOn') { const r = remCfg(); if (e.target.id === 'remAm') r.am = +e.target.value; if (e.target.id === 'remPm') r.pm = +e.target.value; if (e.target.id === 'remPmOn') r.pmOn = e.target.checked; save(); pushCode = null; render(); toast(S.settings.pushSub ? 'Heure modifiée : recopiez le code dans le secret RAPPEL' : 'Heure enregistrée'); }
   if (e.target.id === 'importFile' && e.target.files[0]) {
     const f = e.target.files[0]; const rd = new FileReader();
     rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.settings || !d.cycles || !d.days) throw 0; S = d; save(); chartCi = null; render(); toast('Données importées'); } catch (err) { toast('Fichier non reconnu'); } };
