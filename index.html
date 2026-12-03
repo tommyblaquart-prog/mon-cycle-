@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon cycle</title>
+<meta name="theme-color" content="#FFF7FA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon cycle">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   tendre, calme, précis — un carnet intime, jamais médicalisé
+IDEA    le carnet de cycle tenu à la main : une page par jour, une courbe, des pastilles
+PICTURE le grand anneau du jour (statut + jour du cycle) et le cyclogramme coloré par phases
+COLOUR  fond blush, lavande dominante, rose framboise en accent ; pastels de phases
+TYPE    Fraunces (titres, chiffres clés) + Nunito (texte) ; LAYOUT colonne unique 560px, barre d'onglets en bas
+*/
+:root{color-scheme:light;--warn:#E6A93A;--bg:#FFF7FA;--surf:#FFFFFF;--surf2:#FBF1F6;--ink:#3D2E52;--ink2:#7A6A8F;--line:#EEDFEA;--pri:#9B7FE0;--pri2:#7B5CCB;--priSoft:#EFE8FC;--rose:#E7809F;--roseSoft:#FBE3EC;--ph-regles:#F5A3BB;--ph-foll:#FCE4EC;--ph-ovu:#D6C6F5;--ph-lut:#FFF1C9;--st-inf:#BFE8D9;--st-fert:#C9B6F2;--st-tres:#8E6FD8;--st-att:#E9E1EF;--sh:0 6px 24px rgba(122,80,140,.10);--r:22px;--ld0:rgba(123,92,203,.28);--ld1:#B23A61;--ld2:#FFF4DA;--ld3:#9A6B12;--ld4:rgba(255,247,250,.92);--ld5:rgba(123,92,203,.35);--ld6:#B23A61;--ld7:#D9567E;--ld8:#E6A93A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--warn:#F1D59A;--bg:#211A2C;--surf:#2D2440;--surf2:#382D4E;--ink:#F4ECF8;--ink2:#C3B5D3;--line:#47395F;--pri:#B79CED;--pri2:#CDB8F5;--priSoft:#3E3260;--rose:#F09AB4;--roseSoft:#4A2E3E;--ph-regles:#8E4864;--ph-foll:#3F2D40;--ph-ovu:#4F3F7E;--ph-lut:#4A4130;--st-inf:#2F6B58;--st-fert:#6D57A8;--st-tres:#A88BF0;--st-att:#4A4058;--sh:0 6px 24px rgba(0,0,0,.35);--ld0:rgba(0,0,0,.3);--ld1:#F7B3C8;--ld2:#4A4130;--ld3:#F1D59A;--ld4:rgba(33,26,44,.92);--ld5:rgba(0,0,0,.4);--ld6:#F7B3C8;--ld7:#F49AB5;--ld8:#F1D59A}}
+:root[data-theme=dark]{color-scheme:dark;--warn:#F1D59A;--bg:#211A2C;--surf:#2D2440;--surf2:#382D4E;--ink:#F4ECF8;--ink2:#C3B5D3;--line:#47395F;--pri:#B79CED;--pri2:#CDB8F5;--priSoft:#3E3260;--rose:#F09AB4;--roseSoft:#4A2E3E;--ph-regles:#8E4864;--ph-foll:#3F2D40;--ph-ovu:#4F3F7E;--ph-lut:#4A4130;--st-inf:#2F6B58;--st-fert:#6D57A8;--st-tres:#A88BF0;--st-att:#4A4058;--sh:0 6px 24px rgba(0,0,0,.35);--ld0:rgba(0,0,0,.3);--ld1:#F7B3C8;--ld2:#4A4130;--ld3:#F1D59A;--ld4:rgba(33,26,44,.92);--ld5:rgba(0,0,0,.4);--ld6:#F7B3C8;--ld7:#F49AB5;--ld8:#F1D59A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,8vw,40px);text-wrap:balance}h2{font-size:22px}h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
+.muted{color:var(--ink2)}.small{font-size:14px}.tiny{font-size:13px}
+.card{background:var(--surf);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin:14px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.btn{border:0;border-radius:999px;padding:14px 20px;min-height:48px;background:var(--pri);color:#fff;font-weight:800;font-size:16px;box-shadow:0 6px 16px var(--ld0);transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.full{width:100%}
+.btn.ghost{background:var(--priSoft);color:var(--pri2);box-shadow:none}
+.btn.line{background:transparent;color:var(--ink2);box-shadow:none;border:1.5px solid var(--line);font-weight:700}
+.btn.danger{background:var(--roseSoft);color:var(--ld1);box-shadow:none}
+.btn.sm{padding:9px 14px;min-height:40px;font-size:14px}
+.link{background:none;border:0;color:var(--pri2);font-weight:700;padding:8px 0;min-height:44px}
+/* en-tête */
+.top{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}
+.top .date{font-size:15px;color:var(--ink2);text-transform:none}
+/* anneau du jour */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:26px 18px 20px;background:radial-gradient(120% 90% at 50% 0%,var(--roseSoft),var(--surf) 70%)}
+.ring{position:relative;width:min(210px,58vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.ring .cd{font-family:Fraunces,serif;font-size:15px;color:var(--ink2)}
+.ring .lab{font-family:Fraunces,serif;font-size:clamp(28px,8vw,36px);font-weight:600;line-height:1.05;max-width:9ch;margin:auto;text-wrap:balance}
+.ring .sub{font-size:13px;color:var(--ink2)}
+.why{margin:14px 0 0;padding:0;list-style:none;text-align:left;width:100%}
+.why li{position:relative;padding:8px 0 8px 22px;font-size:15px;border-top:1px dashed var(--line)}
+.why li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--pri)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;background:var(--surf2);color:var(--ink2)}
+/* journée */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0 14px}
+.step{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:16px;background:var(--surf2);border:0;font-size:13px;font-weight:700;color:var(--ink2);min-height:72px}
+.step svg{width:22px;height:22px}
+.step.ok{background:var(--priSoft);color:var(--pri2)}
+.step.later{background:var(--ld2);color:var(--ld3)}
+.step.na{opacity:.6}
+.step .st{font-size:11px;font-weight:800;letter-spacing:.02em}
+/* fiabilité */
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font-family:Fraunces,serif;font-size:44px;font-weight:600;line-height:1}
+.bars{display:grid;gap:9px;margin-top:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:9px;border-radius:9px;background:var(--surf2);overflow:hidden}
+.bar i span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--rose),var(--pri))}
+.bar em{font-style:normal;text-align:right;color:var(--ink2);white-space:nowrap}
+.alert{border-left:0;background:var(--surf2);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px}
+.alert.rose{background:var(--roseSoft)}
+/* onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ld4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:54px;color:var(--ink2);font-size:12px;font-weight:700}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--pri2)}
+.tabs button[aria-current=page] svg{filter:drop-shadow(0 2px 6px var(--ld5))}
+/* feuille de saisie */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.open{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(40,25,60,.35);backdrop-filter:blur(2px)}
+.sheet .pan{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--surf);border-radius:28px 28px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 16px);max-height:94vh;display:flex;flex-direction:column;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet .pan{animation:none}.btn{transition:none}}
+.grab{width:42px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 10px}
+.sh-head{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--pri);width:20px;border-radius:7px}
+.x{border:0;background:var(--surf2);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--ink2)}
+#sheetIn{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.sh-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 2px 6px;flex:1 1 auto;min-height:0}
+.sh-body h2{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sh-body h2 svg{width:26px;height:26px;color:var(--rose)}
+.sh-foot{display:grid;gap:8px;padding-top:10px}
+.sh-foot .row .btn{flex:1}
+.grp{margin:16px 0 4px;font-weight:800;font-size:14px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surf);border-radius:16px;padding:10px 14px;min-height:46px;font-weight:700;font-size:15px;text-align:left;display:grid;gap:1px;color:var(--ink)}
+.chip small{font-weight:600;font-size:12.5px;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--priSoft);border-color:var(--pri);color:var(--pri2)}
+.chip.wide{flex:1 1 140px}
+.tempbox{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center;margin-top:14px}
+.tempbox input{width:100%;text-align:center;font-family:Fraunces,serif;font-size:46px;font-weight:600;border:0;border-bottom:2px solid var(--line);background:transparent;padding:6px 0;border-radius:0}
+.tempbox input::placeholder{color:var(--ink2);opacity:.3}
+.tempbox input:focus{outline:none;border-color:var(--pri)}
+.round{width:56px;height:56px;border-radius:50%;border:0;background:var(--priSoft);color:var(--pri2);font-size:26px;font-weight:800}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.field input[type=time],.field input[type=date],.field input[type=text]{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surf2);font-size:16px;min-height:44px}
+textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--surf2);font-size:16px;resize:vertical}
+.hint{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.err{color:var(--ld6);font-weight:700;font-size:14px;margin-top:8px}
+.help{background:var(--surf2);border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
+.help summary{font-weight:800;color:var(--pri2);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.switch{position:relative;width:52px;height:32px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;border-radius:32px;background:var(--line);transition:.2s;pointer-events:none}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.switch input:checked+span{background:var(--pri)}.switch input:checked+span::after{transform:translateX(20px)}
+/* courbe */
+.cnav{display:flex;align-items:center;gap:8px}
+.cnav .x{flex:none}
+.chartwrap{display:grid;grid-template-columns:42px minmax(0,1fr);background:var(--surf);border-radius:var(--r);box-shadow:var(--sh);padding:12px 0 8px;margin:12px 0}
+.chartscroll{overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.chartscroll svg{display:block}
+.chartcard{padding:16px 0 14px}.chartcard>.row,.chartcard>.legend{padding:0 16px}.chartcard .chartwrap{box-shadow:none;margin:6px 0 10px;padding-top:4px}
+.live{margin:10px -20px 0;background:var(--surf2);padding:8px 0 6px;border-block:1px solid var(--line)}
+.live .chartwrap{background:transparent;box-shadow:none;margin:0;padding:4px 0 0;border-radius:0}
+.livest{display:flex;align-items:center;gap:8px;padding:2px 20px 0;font-size:14px;flex-wrap:wrap}
+.livest i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.livest .upd{margin-left:auto;font-size:12px;font-weight:800;color:var(--pri2);animation:fade 1.6s ease forwards}
+@keyframes fade{0%,60%{opacity:1}100%{opacity:.0}}
+circle.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){circle.pop,.livest .upd{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.kv div{background:var(--surf2);border-radius:14px;padding:10px 12px}
+.kv b{display:block;font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.kv span{font-size:12.5px;color:var(--ink2)}
+/* calendrier */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:12px;font-weight:800;color:var(--ink2);text-align:center;padding:4px 0}
+.cal button{position:relative;aspect-ratio:1/1.1;border:0;border-radius:14px;background:var(--surf2);font-weight:800;font-size:15px;color:var(--ink);display:grid;place-items:center;padding:0}
+.cal button.out{visibility:hidden}
+.cal button.today{box-shadow:inset 0 0 0 2.5px var(--pri2)}
+.cal button.future{background:transparent;color:var(--ink2);border:1.5px dashed var(--line)}
+.cal button.est{border:2px dashed var(--rose);color:var(--rose)}
+.cal button .st{position:absolute;left:22%;right:22%;bottom:6px;height:5px;border-radius:5px}
+.cal button .dr{position:absolute;top:4px;right:6px;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--ld7)}
+.cal button .todo{position:absolute;top:5px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--ld8)}
+/* onboarding */
+.ob{min-height:100vh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px);max-width:560px;margin:0 auto}
+.ob .art{margin:10px auto 18px;width:min(220px,60vw)}
+.ob .grow{flex:1}
+.ob p{font-size:16.5px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;z-index:80;max-width:90vw;box-shadow:var(--sh);opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}
+.toast.on{opacity:1}
+details.acc{border-top:1px solid var(--line);padding:4px 0}
+details.acc summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:pointer}
+details.acc p,details.acc ol,details.acc ul{margin:4px 0 12px;font-size:15px;color:var(--ink2)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--ink2);font-weight:800;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="sheet" id="sheet" aria-hidden="true"><div class="bd" data-act="close"></div><div class="pan" role="dialog" aria-modal="true" aria-label="Saisie du jour"><div class="grab"></div><div id="sheetIn"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="tabs" id="tabs" hidden><nav>
+<button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/></svg>Aujourd'hui</button>
+<button data-tab="chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4.5-5 3.5 3 4-7 6 6"/><path d="M3 21h18"/></svg>Courbe</button>
+<button data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendrier</button>
+<button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4.4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Réglages</button>
+</nav></div>
+<script>
+{
+// Moteur d'interprétation symptothermique (Sensiplan + règles prudentes de « La Symptothermie complète »).
+// Fonctions pures : aucune dépendance au DOM.
+
+const pad = n => String(n).padStart(2, '0');
+const D = {
+  parse(s) { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); },
+  fmt(t) { const d = new Date(t); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); },
+  add(s, n) { return D.fmt(D.parse(s) + n * 864e5); },
+  diff(a, b) { return Math.round((D.parse(b) - D.parse(a)) / 864e5); } // b - a en jours
+};
+function todayStr(now = new Date()) {
+  return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+}
+function roundTemp(v) { return Math.round(v * 20) / 20; }
+function parseTemp(str) {
+  if (str == null) return null;
+  const v = parseFloat(String(str).replace(',', '.'));
+  return Number.isFinite(v) ? v : null;
+}
+
+const SENS = { t: 0, 'Ø': 1, f: 2, 'S+': 4 };
+const ASP = { 'Ø': 1, Ej: 1.5, S: 3, 'S+': 4 };
+const BLEED = { aucun: 0, spotting: 1, leger: 2, moyen: 3, abondant: 4 };
+const MIN_T = 35.8, MAX_T = 37.5;
+
+function minutes(hhmm) { if (!hhmm) return null; const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+
+// ---------- lecture d'un jour ----------
+function readDay(state, date) {
+  const r = state.days[date] || {};
+  const o = { date };
+  const t = r.temp;
+  o.tempStatus = t ? t.status : null;
+  if (t && t.status === 'ok' && t.value != null) {
+    o.tempRaw = t.value;
+    o.temp = roundTemp(t.value);
+    o.excluded = !!t.excluded;
+    o.outOfRange = o.temp < MIN_T || o.temp > MAX_T;
+    o.fever = o.temp > MAX_T;
+    o.time = t.time || null;
+    o.tv = (!o.excluded && !o.outOfRange) ? Math.round(o.temp * 100) : null; // centièmes
+  } else { o.tv = null; }
+  const m = r.mucus;
+  o.mucusStatus = m ? m.status : null;
+  if (m && m.status === 'ok' && (m.sensation || m.aspect)) {
+    o.sens = m.sensation || null; o.asp = m.aspect || null;
+    o.rank = Math.max(o.sens != null ? SENS[o.sens] : -1, o.asp != null ? ASP[o.asp] : -1);
+    o.known = true;
+  } else { o.known = false; o.rank = null; }
+  o.fertileQ = o.known && o.rank >= 3;           // S ou S+
+  o.lowQ = o.known && o.rank < 3;                // t, Ø, f, Ej
+  o.fertileSign = o.known && (o.rank >= 2 || o.asp === 'Ej');
+  const c = r.cervix;
+  if (c && c.status === 'ok') {
+    o.cervix = c;
+    o.cervixSign = c.position === 'moyen' || c.position === 'haut' || c.opening === 'entrouvert' || c.opening === 'ouvert' || c.firmness === 'mou';
+    o.cervixHigh = c.position === 'haut' && c.opening === 'ouvert';
+  }
+  const b = r.bleeding;
+  o.bleed = b && b.status === 'ok' ? (BLEED[b.level] ?? 0) : null;
+  o.bleedLevel = b && b.status === 'ok' ? b.level : null;
+  o.sex = r.intercourse && r.intercourse.status === 'ok' ? r.intercourse.value : null;
+  o.factors = r.context && r.context.status === 'ok' ? (r.context.factors || []) : [];
+  o.secondary = r.context && r.context.status === 'ok' ? (r.context.secondary || []) : [];
+  o.note = r.notes && r.notes.status === 'ok' ? (r.notes.text || '') : '';
+  return o;
+}
+
+// ---------- températures ----------
+function prev6(t, i) {
+  const idx = [];
+  for (let j = i - 1; j >= 0 && idx.length < 6; j--) if (t[j] != null) idx.push(j);
+  return idx.length === 6 ? idx : null;
+}
+// i = première température haute (t[i] > cov). Règle standard, exception 1, exception 2 (non cumulables).
+function evalRise(t, i, cov) {
+  const above = k => k < t.length && t[k] != null && t[k] > cov;
+  const a1 = i + 1, a2 = i + 2, a3 = i + 3;
+  if (above(a1) && above(a2)) {
+    if (t[a2] >= cov + 20) return { valid: a2, highs: [i, a1, a2], rule: 'standard' };
+    if (above(a3)) return { valid: a3, highs: [i, a1, a2, a3], rule: 'exception1' };
+    return null;
+  }
+  const bad1 = !above(a1), bad2 = !above(a2);
+  if (bad1 !== bad2 && above(a3) && t[a3] >= cov + 20) {
+    return { valid: a3, highs: [i, bad1 ? a2 : a1, a3], rule: 'exception2', dropped: bad1 ? a1 : a2 };
+  }
+  return null;
+}
+// 5 températures hautes (un seul jour problématique toléré) — sans Jour Sommet exploitable.
+function count5(t, i, cov) {
+  let highs = [], bad = 0;
+  for (let k = i; k < t.length; k++) {
+    if (t[k] != null && t[k] > cov) { highs.push(k); if (highs.length === 5) return { valid: k, highs, rule: 'cinq' }; }
+    else if (++bad > 1) return null;
+  }
+  return null;
+}
+function findRise(t) {
+  let pending = null;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] == null) continue;
+    const p = prev6(t, i); if (!p) continue;
+    const cov = Math.max(...p.map(j => t[j]));
+    if (t[i] <= cov) continue;
+    const r = evalRise(t, i, cov);
+    if (r) return { ...r, pth: i, cov, covIdx: p };
+    if (i + 3 >= t.length) { // évaluation pas encore possible : montée en cours
+      const highs = []; for (let k = i; k < t.length; k++) if (t[k] != null && t[k] > cov) highs.push(k);
+      if (!pending) pending = { pth: i, cov, covIdx: p, highs };
+    }
+  }
+  return pending ? { pending: true, ...pending } : null;
+}
+
+// ---------- glaire : Jour Sommet ----------
+function findPeaks(arr, upto) {
+  const peaks = [];
+  for (let k = 0; k < upto; k++) {
+    if (!arr[k].fertileQ) continue;
+    const n = arr[k + 1];
+    if (!(n && n.lowQ)) continue;
+    let status = 'confirmed', missing = [];
+    for (let j = k + 1; j <= k + 3; j++) {
+      if (j > upto) { status = 'pending'; continue; }
+      if (arr[j].fertileQ) { status = 'cancelled'; break; }
+      if (!arr[j].lowQ) { status = status === 'cancelled' ? status : 'pending'; missing.push(j); }
+    }
+    peaks.push({ p: k, status, missing });
+  }
+  return peaks;
+}
+function activePeak(arr, upto) {
+  const ps = findPeaks(arr, upto).filter(p => p.status !== 'cancelled');
+  return ps.length ? ps[ps.length - 1] : null;
+}
+
+// Tentative de fermeture avec les données jusqu'à `d` (inclus).
+function tryClose(arr, d) {
+  const t = arr.slice(0, d + 1).map(x => x.tv);
+  const rise = findRise(t);
+  if (!rise || rise.pending) return null;
+  const peak = activePeak(arr, d);
+  const anyMucus = arr.slice(0, d + 1).some(x => x.known);
+  let v = null, D = null, rule, used = null;
+  if (peak) {
+    if (peak.status !== 'confirmed') return null;
+    const P = peak.p;
+    if (rise.pth - P >= 6) { const c = count5(t, rise.pth, rise.cov); if (!c) return null; v = c; rule = 'js-sans-force'; }
+    else {
+      let s = null; for (let k = Math.max(rise.pth, P + 1); k < t.length; k++) if (t[k] != null && t[k] > rise.cov) { s = k; break; }
+      if (s == null) return null;
+      v = evalRise(t, s, rise.cov); if (!v) return null; rule = 'double-controle';
+    }
+    D = Math.max(v.valid, P + 3); used = peak;
+  } else {
+    if (anyMucus && arr.slice(0, d + 1).some(x => x.fertileQ)) return null; // glaire fertile vue mais JS non identifiable : on attend
+    const c = count5(t, rise.pth, rise.cov); if (!c) return null; v = c; D = c.valid; rule = 'sans-js';
+  }
+  if (D > d) return null;
+  const dd = arr[D];
+  if (dd.fertileQ || (dd.bleed != null && dd.bleed >= 3)) return { cancelled: true };
+  return { closeIdx: D, rise, highs: v.highs, cov: rise.cov, peak: used, rule, tempRule: v.rule };
+}
+
+// ---------- analyse d'un cycle ----------
+function analyzeCycle(state, ci, prev, today) {
+  const cyc = state.cycles[ci];
+  const next = state.cycles[ci + 1];
+  const end = next ? D.add(next.startDate, -1) : null;
+  const last = end && end < today ? end : today;
+  const len = D.diff(cyc.startDate, last) + 1;
+  const arr = [];
+  for (let k = 0; k < Math.max(len, 0); k++) { const o = readDay(state, D.add(cyc.startDate, k)); o.cd = k + 1; arr.push(o); }
+  const lastIdx = arr.length - 1;
+  const ob = state.settings.onboarding || {};
+  const flags = new Set(cyc.flags || []);
+  if (ci > 0 && !prev.prevClosed) flags.add('sans-ovulation-confirmee-avant');
+  const objective = cyc.objective || state.settings.objectiveDefault || 'eviter';
+
+  // Fermeture : premier jour où le double contrôle est rempli.
+  let close = null;
+  for (let d = 0; d <= lastIdx; d++) { const c = tryClose(arr, d); if (c && !c.cancelled) { close = c; break; } }
+  const closeIdx = close ? close.closeIdx : null;
+
+  const tAll = arr.map(x => x.tv);
+  const riseInfo = close ? { ...close.rise, highs: close.highs, cov: close.cov } : findRise(tAll);
+  const peak = close && close.peak ? close.peak : activePeak(arr, lastIdx);
+
+  // Début de cycle infertile (règle des 5 jours / « moins 8 »)
+  let preLimit = 5, preRule = 'cinq-jours';
+  const firstCycleOk = ob.cyclesAtLeast26 === 'oui' && !ob.recentHormonal && !ob.postpartum;
+  if (ci === 0 && !firstCycleOk) { preLimit = 0; preRule = 'premier-cycle'; }
+  if (flags.has('sans-ovulation-confirmee-avant')) { preLimit = 0; preRule = 'sans-ovulation'; }
+  if (ob.postpartum && ci === 0) { preLimit = 0; preRule = 'post-partum'; }
+  if (preLimit > 0 && prev.earliestPTH != null) {
+    const m8 = prev.earliestPTH - 8;
+    if (prev.validated >= 12) { preLimit = Math.max(0, m8); preRule = 'moins-8'; }
+    else if (m8 < 5) { preLimit = Math.max(0, m8); preRule = 'moins-8-precoce'; }
+  }
+  let firstSign = arr.findIndex(x => x.fertileSign || x.cervixSign);
+  if (firstSign < 0) firstSign = Infinity;
+  const fertileStart = Math.min(preLimit, firstSign); // index (0-based) du 1er jour fertile
+  const startBySign = firstSign < preLimit;
+
+  // Règles
+  let reglesEnd = -1;
+  for (let k = 0; k <= lastIdx; k++) { const b = arr[k].bleed; if (b != null && (b >= 2 || (b === 1 && k > 0 && k - 1 === reglesEnd))) reglesEnd = k; else break; }
+
+  // Zone d'ovulation (estimée a posteriori)
+  let ovZone = null;
+  // affichée seulement une fois l'ovulation confirmée par le double contrôle (ou cycle terminé avec montée)
+  const ovConfirmed = closeIdx != null || (next && riseInfo && !riseInfo.pending);
+  if (ovConfirmed && peak && riseInfo && !riseInfo.pending && riseInfo.pth - peak.p < 6) ovZone = [peak.p - 1, peak.p + 1];
+  else if (ovConfirmed && riseInfo && !riseInfo.pending) ovZone = [riseInfo.pth - 2, riseInfo.pth - 1];
+
+  const days = arr.map((x, k) => {
+    let status;
+    if (closeIdx != null && k > closeIdx) status = 'post';
+    else if (closeIdx != null && k === closeIdx) status = 'soir';
+    else if (k < fertileStart) status = (x.bleed >= 1 || x.known) ? 'pre' : 'attente';
+    else {
+      const very = (x.known && x.rank >= 4) || x.cervixHigh || (peak && k === peak.p) ||
+        (objective === 'concevoir' && peak && (k === peak.p - 1 || k === peak.p - 2) && x.fertileQ);
+      status = very ? 'tres' : 'fertile';
+    }
+    let phase;
+    if (k <= reglesEnd) phase = 'regles';
+    else if (ovZone && k >= ovZone[0] && k <= ovZone[1]) phase = 'ovulation';
+    else if (ovZone && k > ovZone[1]) phase = 'luteale';
+    else phase = 'folliculaire';
+    return { ...x, status, phase };
+  });
+
+  const finished = !!next;
+  const length = finished ? D.diff(cyc.startDate, next.startDate) : null;
+  const pthCd = riseInfo && !riseInfo.pending ? riseInfo.pth + 1 : null;
+
+  // Ce qui manque pour fermer la fenêtre
+  const needs = [];
+  if (closeIdx == null && !finished) {
+    if (!peak) needs.push(days.some(x => x.fertileQ) ? 'Jour Sommet pas encore identifiable : notez la glaire chaque jour, y compris « rien vu ».' : 'Jour Sommet pas encore apparu : continuez à noter la glaire chaque soir.');
+    else if (peak.status === 'pending') {
+      const miss = peak.missing.filter(j => j <= lastIdx).map(j => 'J' + (j + 1));
+      needs.push(`Jour Sommet probable au J${peak.p + 1} : à confirmer par 3 jours sans glaire fertile (jusqu'au J${peak.p + 4})${miss.length ? ' — à renseigner : ' + miss.join(', ') : ''}.`);
+    }
+    if (!riseInfo) needs.push('Montée de température pas encore détectée : il faut 6 températures basses puis 3 hautes.');
+    else if (riseInfo.pending) needs.push(`Montée en cours : ${riseInfo.highs.length} température(s) haute(s) au-dessus de ${(riseInfo.cov / 100).toFixed(2).replace('.', ',')} °C.`);
+    else if (peak && peak.status === 'confirmed') needs.push('Il faut encore des températures hautes après le Jour Sommet.');
+  }
+
+  // Grossesse probable : ≥ 18 jours de température haute après la PTH, sans nouveau cycle
+  let pregnancy = null;
+  if (!finished && closeIdx != null && pthCd) {
+    const highs = days.slice(pthCd - 1).filter(x => x.tv != null);
+    const daysSince = lastIdx - (pthCd - 1) + 1;
+    if (daysSince >= 18 && highs.length >= 3 && highs.slice(-3).every(x => x.tv > riseInfo.cov)) {
+      pregnancy = { due: D.add(cyc.startDate, pthCd - 2 + 266) };
+    }
+  }
+  const luteal = finished && pthCd ? length - pthCd + 1 : null;
+
+  return {
+    index: ci, number: ci + 1, start: cyc.startDate, end: end, objective, route: cyc.route || state.settings.route,
+    flags: [...flags], days, lastIdx, finished, length,
+    closeIdx, closeRule: close ? close.rule : null, tempRule: close ? close.tempRule : null,
+    rise: riseInfo, pthCd, peak, preLimit, preRule, fertileStart, startBySign, reglesEnd, ovZone, needs, pregnancy, luteal
+  };
+}
+
+function analyzeAll(state, today = todayStr()) {
+  const cycles = [];
+  const prev = { prevClosed: true, validated: 0, earliestPTH: null };
+  state.cycles.sort((a, b) => a.startDate < b.startDate ? -1 : 1);
+  for (let i = 0; i < state.cycles.length; i++) {
+    if (state.cycles[i].startDate > today) break;
+    const a = analyzeCycle(state, i, prev, today);
+    cycles.push(a);
+    prev.prevClosed = a.closeIdx != null;
+    if (a.closeIdx != null && a.pthCd) {
+      prev.validated++;
+      prev.earliestPTH = prev.earliestPTH == null ? a.pthCd : Math.min(prev.earliestPTH, a.pthCd);
+    }
+  }
+  const byDate = {};
+  for (const c of cycles) for (const d of c.days) byDate[d.date] = { cycle: c.index, cd: d.cd, status: d.status, phase: d.phase };
+  const finishedLens = cycles.filter(c => c.finished).map(c => c.length);
+  const avgLen = finishedLens.length ? Math.round(finishedLens.reduce((a, b) => a + b, 0) / finishedLens.length) : 28;
+  const cur = cycles[cycles.length - 1] || null;
+  const nextPeriod = cur ? D.add(cur.start, Math.max(avgLen, cur.lastIdx + 2)) : null;
+  return {
+    cycles, byDate, current: cur, avgLen, nextPeriod,
+    validated: prev.validated, earliestPTH: prev.earliestPTH,
+    shortest: finishedLens.length ? Math.min(...finishedLens) : null,
+    longest: finishedLens.length ? Math.max(...finishedLens) : null
+  };
+}
+
+// ---------- indice de fiabilité ----------
+function reliability(state, an, today = todayStr()) {
+  const install = state.settings.installDate || '0000-00-00';
+  const usual = minutes(state.settings.usualTime);
+  let mExp = 0, mOk = 0, tExp = 0, tOk = 0, qTot = 0, qGood = 0;
+  for (const c of an.cycles) {
+    const mEnd = c.peak && c.peak.status === 'confirmed' ? Math.min(c.peak.p + 3, c.lastIdx) : (c.closeIdx ?? c.lastIdx);
+    const tEnd = c.closeIdx ?? c.lastIdx;
+    c.days.forEach((d, k) => {
+      if (d.date < install) return;
+      const count = d.date < today || (d.date === today);
+      const r = state.days[d.date] || {};
+      const filledToday = s => d.date !== today || (s && s.status === 'ok');
+      if (k > c.reglesEnd && k <= mEnd && count && filledToday(r.mucus)) { mExp++; if (d.known) mOk++; }
+      if (k >= c.fertileStart && k <= tEnd && count && filledToday(r.temp)) { tExp++; if (d.tempStatus === 'ok') tOk++; }
+      if (d.tempStatus === 'ok' && d.temp != null) {
+        qTot++;
+        const tm = minutes(d.time);
+        const onTime = usual == null || tm == null || Math.abs(tm - usual) <= 60;
+        if (!d.excluded && !d.outOfRange && onTime) qGood++;
+      }
+    });
+  }
+  const exp = mExp + tExp;
+  const parts = {
+    completude: exp ? (mOk + tOk) / exp : null,
+    historique: Math.min(an.validated / 12, 1),
+    qualite: qTot ? qGood / qTot : null
+  };
+  const w = { completude: 0.5, historique: 0.3, qualite: 0.2 };
+  let sw = 0, s = 0;
+  for (const k in w) if (parts[k] != null) { sw += w[k]; s += w[k] * parts[k]; }
+  return { score: sw ? Math.round(100 * s / sw) : null, parts, counts: { mExp, mOk, tExp, tOk, qTot, qGood } };
+}
+
+// ---------- explication du jour ----------
+function explainDay(c, k, state) {
+  const d = c.days[k];
+  const obj = c.objective;
+  const rules = {
+    'cinq-jours': 'règle des 5 premiers jours',
+    'moins-8': 'règle du « moins 8 » (PTH la plus précoce − 8)',
+    'moins-8-precoce': 'règle du « moins 8 » (une montée précoce a été observée)',
+    'premier-cycle': 'premier cycle observé, sans antécédents suffisants',
+    'sans-ovulation': 'le cycle précédent n\'a pas de montée confirmée',
+    'post-partum': 'situation post-partum'
+  };
+  const lines = [];
+  if (d.status === 'pre') {
+    lines.push(`Début de cycle infertile jusqu'au J${c.fertileStart} (${rules[c.preRule]}).`);
+    lines.push('Dès la moindre sensation d\'humidité ou glaire, la fenêtre fertile s\'ouvre.');
+  } else if (d.status === 'attente') {
+    lines.push(`Jour potentiellement infertile (${rules[c.preRule]}), mais l'observation de la glaire manque : à considérer comme fertile tant qu'elle n'est pas notée.`);
+  } else if (d.status === 'fertile' || d.status === 'tres') {
+    if (c.fertileStart === 0) lines.push(`Fenêtre fertile dès le début du cycle (${rules[c.preRule]}).`);
+    else if (c.startBySign) lines.push(`Fenêtre ouverte le J${c.fertileStart + 1} par un signe de glaire ou de col.`);
+    else lines.push(`Fenêtre ouverte le J${c.fertileStart + 1} (${rules[c.preRule]}).`);
+    if (d.status === 'tres') lines.push('Jour très fertile (glaire filante, sensation mouillée, col haut ou Jour Sommet).');
+    c.needs.forEach(n => lines.push(n));
+  } else if (d.status === 'soir') {
+    lines.push(c.closeRule === 'double-controle'
+      ? `Double contrôle rempli : Jour Sommet au J${c.peak.p + 1} confirmé et 3 températures hautes après lui. Infertile à partir de ce soir.`
+      : c.closeRule === 'js-sans-force'
+        ? 'Montée trop éloignée du Jour Sommet : 5 températures hautes atteintes. Infertile à partir de ce soir.'
+        : 'Aucun Jour Sommet exploitable : 5 températures hautes atteintes. Infertile à partir de ce soir.');
+  } else if (d.status === 'post') {
+    lines.push(`Phase infertile après l'ovulation, depuis le soir du J${c.closeIdx + 1}, jusqu'aux prochaines règles.`);
+  }
+  if (obj !== 'eviter' && (d.status === 'pre' || d.status === 'attente')) lines.push('Objectif du cycle : ' + (obj === 'concevoir' ? 'concevoir' : 'observer') + '.');
+  return lines;
+}
+
+// ===== Interface =====
+const KEY = 'symptho.v1';
+let memStore = null;
+const store = {
+  load() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : memStore; } catch (e) { return memStore; } },
+  save(st) { memStore = st; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }
+};
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
+
+let S = store.load();
+let homePop = null;
+let view = 'home', chartCi = null, calMonth = null, sheet = null, obStep = 0, ob = null, confirmReset = false, confirmDel = null, exportText = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => todayStr();
+const save = () => store.save(S);
+const fmtLong = d => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(D.parse(d));
+const fmtShort = d => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(D.parse(d));
+const fmtMonth = d => new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(D.parse(d));
+const fmtT = v => v == null ? '—' : v.toFixed(2).replace('.', ',');
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
+
+const IC = {
+  temp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg>',
+  mucus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9c3-3 5 3 8 0s5-3 8 0"/><path d="M4 15c3-3 5 3 8 0s5-3 8 0"/></svg>',
+  cervix: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/></svg>',
+  bleeding: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/></svg>',
+  intercourse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+  context: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18.5a4.5 4.5 0 0 0-1-8.9 6 6 0 0 0-11.3 1.9A3.5 3.5 0 0 0 6 18.5z"/></svg>',
+  notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  l: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  r: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>'
+};
+const STEP_NAMES = { temp: 'Température', mucus: 'Glaire', cervix: 'Col', bleeding: 'Saignements', intercourse: 'Rapports', context: 'Contexte', notes: 'Notes' };
+const PERTURB = [['sommeil', 'Mauvais sommeil'], ['tard', 'Couchée tard'], ['alcool', 'Alcool la veille'], ['repas', 'Repas tardif'], ['stress', 'Stress, émotion'], ['malade', 'Rhume, maladie'], ['fievre', 'Fièvre'], ['voyage', 'Voyage, décalage'], ['decale', 'Prise décalée'], ['medicament', 'Médicament'], ['pilule-urgence', 'Pilule du lendemain'], ['thermo', 'Changement de thermomètre'], ['autre', 'Autre']];
+const SECOND = [['douleur', 'Douleur bas-ventre'], ['seins', 'Seins tendus'], ['spm', 'Syndrome prémenstruel'], ['ballon', 'Ballonnements'], ['libido', 'Libido en hausse'], ['humeur', 'Humeur changeante']];
+
+function stepList() { return ['temp', 'mucus', S.settings.cervixEnabled && 'cervix', 'bleeding', S.settings.intercourseEnabled && 'intercourse', 'context', 'notes'].filter(Boolean); }
+function essentialMissing(date) { return ['temp', 'mucus', 'bleeding', S.settings.cervixEnabled && 'cervix'].filter(Boolean).filter(k => { const r = (S.days[date] || {})[k]; return !r || r.status === 'later'; }); }
+function missing(date) { return stepList().filter(k => { const r = (S.days[date] || {})[k]; return !r || r.status === 'later'; }); }
+function orderSteps(list) {
+  const h = new Date().getHours();
+  if (h >= 17 && list.includes('mucus')) return ['mucus', ...list.filter(k => k !== 'mucus')];
+  return list;
+}
+
+// ===== statut affiché =====
+function statusView(st, obj) {
+  const base = {
+    pre: { l: 'Infertile', s: 'début de cycle', c: 'var(--st-inf)' },
+    attente: { l: 'À compléter', s: 'observation manquante', c: 'var(--st-att)' },
+    fertile: { l: 'Fertile', s: 'fenêtre fertile ouverte', c: 'var(--st-fert)' },
+    tres: { l: 'Très fertile', s: 'fenêtre fertile', c: 'var(--st-tres)' },
+    soir: { l: 'Infertile ce soir', s: 'fertile jusqu\'au soir', c: 'var(--st-inf)' },
+    post: { l: 'Infertile', s: 'après l\'ovulation', c: 'var(--st-inf)' }
+  }[st];
+  if (obj !== 'eviter') {
+    if (st === 'pre') base.l = 'Début de cycle';
+    if (st === 'post') base.l = 'Après l\'ovulation';
+    if (st === 'soir') base.l = 'Ovulation passée';
+    if (st === 'tres' && obj === 'concevoir') base.s = 'moment le plus favorable';
+  }
+  return base;
+}
+const PH = { regles: ['Règles', 'var(--ph-regles)'], folliculaire: ['Folliculaire', 'var(--ph-foll)'], ovulation: ['Ovulation', 'var(--ph-ovu)'], luteale: ['Lutéale', 'var(--ph-lut)'] };
+
+// ===== rendu principal =====
+function render() {
+  if (!S) { $('#tabs').hidden = true; renderOnboarding(); return; }
+  $('#tabs').hidden = false;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === view ? 'page' : 'false'));
+  const an = analyzeAll(S, today());
+  const html = view === 'home' ? viewHome(an) : view === 'chart' ? viewChart(an) : view === 'cal' ? viewCal(an) : viewSettings(an);
+  $('#root').innerHTML = '<main class="app">' + html + '</main>';
+  applyScroll($('#root'));
+}
+
+// ===== Accueil =====
+function viewHome(an) {
+  const c = an.current, t = today();
+  if (!c) return '<h1>Bienvenue</h1><p class="muted">Votre premier cycle commencera à la date indiquée.</p>';
+  const k = c.lastIdx, d = c.days[k];
+  const sv = statusView(d.status, c.objective);
+  const prog = Math.min(1, (k + 1) / Math.max(an.avgLen, k + 1));
+  const R = 88, C = 2 * Math.PI * R;
+  const why = explainDay(c, k, S);
+  const ph = PH[d.phase];
+  const miss = missing(t);
+  const rel = reliability(S, an, t);
+  const alerts = [];
+  if (c.pregnancy) alerts.push(`<div class="alert rose"><b>Grossesse probable.</b> La température reste haute depuis au moins 18 jours. Un test de grossesse peut le confirmer. Terme estimé autour du ${fmtLong(c.pregnancy.due)} (± 10 jours).</div>`);
+  if (c.flags.includes('sans-ovulation-confirmee-avant')) alerts.push('<div class="alert">Le cycle précédent n\'avait pas de montée de température confirmée : par prudence, pas de jours infertiles en début de ce cycle.</div>');
+  if (c.preRule === 'premier-cycle' && c.objective === 'eviter') alerts.push('<div class="alert">Premier cycle observé : par prudence, tout le début du cycle est considéré comme fertile.</div>');
+  if (!c.finished && k >= 35 && c.closeIdx == null) alerts.push('<div class="alert rose">Cycle de plus de 35 jours sans montée confirmée. Restez prudente et, si cela se répète, parlez-en à une conseillère en symptothermie.</div>');
+  const ob = S.settings.onboarding || {};
+  if (ob.recentHormonal || ob.postpartum || ob.perimenopause) alerts.push('<div class="alert">Situation particulière signalée (arrêt de contraception hormonale, post-partum ou pré-ménopause) : les cycles peuvent être atypiques, l\'accompagnement d\'une conseillère est conseillé.</div>');
+  const lb = S.settings.lastBackupAt;
+  if (Object.keys(S.days).length > 10 && (!lb || D.diff(lb, t) > 30)) alerts.push('<div class="alert">Pensez à sauvegarder vos données (Réglages → Exporter). Supprimer l\'application de l\'écran d\'accueil efface tout.</div>');
+
+  const stepsHtml = stepList().map(s => {
+    const r = (S.days[t] || {})[s]; const st = r ? r.status : null;
+    const lab = st === 'ok' ? 'fait' : st === 'later' ? 'plus tard' : st === 'na' ? 'non renseigné' : 'à faire';
+    return `<button class="step ${st || ''}" data-open-step="${s}">${IC[s]}<span>${STEP_NAMES[s]}</span><span class="st">${lab}</span></button>`;
+  }).join('');
+
+  return `
+  <div class="top"><div><div class="date">${esc(fmtLong(t))}</div><h1>Cycle ${c.number} · J${k + 1}</h1></div></div>
+  <section class="card hero">
+    <div class="ring">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--surf2)" stroke-width="14"/>
+      <circle cx="100" cy="100" r="${R}" fill="none" stroke="${sv.c}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(C * prog).toFixed(1)} ${C.toFixed(1)}"/></svg>
+      <div class="in"><div class="cd">${ph ? esc(ph[0]) : ''}</div><div class="lab">${esc(sv.l)}</div><div class="sub">${esc(sv.s)}</div></div>
+    </div>
+    <ul class="why">${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+  </section>
+  <section class="card chartcard"><div class="row"><h2 class="sp">Ma courbe</h2><button class="link" data-tab="chart">Agrandir</button></div>${chartSVG(c, an, { pop: homePop })}${LEGEND()}</section>
+  ${alerts.join('')}
+  <section class="card">
+    <div class="row"><h2 class="sp">Ma journée</h2>${miss.length ? `<span class="pill">${miss.length} à compléter</span>` : '<span class="pill">complète</span>'}</div>
+    <div class="steps">${stepsHtml}</div>
+    <button class="btn full" data-act="fill">${miss.length ? 'Compléter ma journée' : 'Revoir ma journée'}</button>
+  </section>
+  <section class="card">
+    <div class="row"><h2 class="sp">Fiabilité des données</h2></div>
+    <div class="score"><b>${rel.score == null ? '—' : rel.score + ' %'}</b><span class="muted small">${rel.score == null ? 'pas encore assez de saisies' : rel.score >= 80 ? 'très bonne' : rel.score >= 50 ? 'correcte' : 'à renforcer'}</span></div>
+    <div class="bars">${[['completude', 'Régularité', 'jours renseignés aux moments clés'], ['historique', 'Historique', an.validated + ' cycle(s) validé(s) sur 12'], ['qualite', 'Qualité', 'températures exploitables']].map(([key, lab]) => { const v = rel.parts[key]; return `<div class="bar"><span>${lab}</span><i><span style="width:${v == null ? 0 : Math.round(v * 100)}%"></span></i><em>${v == null ? '—' : Math.round(v * 100) + ' %'}</em></div>`; }).join('')}</div>
+    <p class="hint">Cet indice mesure la quantité et la qualité de vos observations, pas l'efficacité contraceptive. Il ne modifie jamais les règles de calcul.</p>
+  </section>
+  ${an.nextPeriod && !c.pregnancy ? `<section class="card"><div class="row"><div class="sp"><h3>Prochaines règles</h3><p class="muted small" style="margin:4px 0 0">Estimation indicative vers le ${esc(fmtLong(an.nextPeriod))}, d'après ${an.cycles.filter(x => x.finished).length ? 'vos cycles passés' : 'un cycle moyen de 28 jours'}. Jamais utilisable pour la contraception.</p></div></div></section>` : ''}
+  `;
+}
+
+// ===== Courbe =====
+// Construit le cyclogramme SVG. opts : { compact, hl (date mise en évidence), pop (date du point qui vient d'être saisi) }
+function chartSVG(c, an, opts = {}) {
+  const compact = !!opts.compact;
+  const isCur = !c.finished;
+  const ncol = c.finished ? c.length : Math.max(c.lastIdx + 1, an.avgLen) + 2;
+  const W = compact ? 30 : 38, top = 14, TH = compact ? 100 : 210;
+  const rows = compact ? [['date', 30], ['bleeding', 18], ['mucus', 20], ['peak', 18]] : [['date', 34], ['bleeding', 22], ['mucus', 22], ['peak', 20]];
+  if (!compact) {
+    if (S.settings.cervixEnabled) rows.push(['cervix', 20]);
+    if (S.settings.intercourseEnabled) rows.push(['intercourse', 20]);
+    rows.push(['context', 20], ['notes', 20]);
+  }
+  const totalH = top + TH + rows.reduce((a, r) => a + r[1], 0) + 6;
+  const vals = c.days.filter(d => d.temp != null && !d.outOfRange).map(d => d.temp);
+  let lo = Math.min(36.1, ...(vals.length ? [Math.floor((Math.min(...vals) - 0.1) * 10) / 10] : [36.1]));
+  let hi = Math.max(36.9, ...(vals.length ? [Math.ceil((Math.max(...vals) + 0.1) * 10) / 10] : [36.9]));
+  lo = Math.max(35.8, lo); hi = Math.min(37.6, hi);
+  const y = v => top + TH - (v - lo) / (hi - lo) * TH;
+  const x = k => k * W + W / 2;
+  const svgW = ncol * W;
+  const hlIdx = opts.hl ? D.diff(c.start, opts.hl) : (isCur ? c.lastIdx : -1);
+  let g = '';
+  for (let k = 0; k < ncol; k++) {
+    const d = c.days[k];
+    if (d) {
+      g += `<rect x="${k * W}" y="${top}" width="${W}" height="${TH}" fill="${PH[d.phase][1]}" opacity=".75"/>`;
+      g += `<rect x="${k * W + 2}" y="2" width="${W - 4}" height="8" rx="4" fill="${statusView(d.status, c.objective).c}"/>`;
+    } else g += `<rect x="${k * W + 2}" y="2" width="${W - 4}" height="8" rx="4" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+  }
+  for (let v = Math.ceil(lo * 10) / 10; v <= hi + 1e-9; v = Math.round((v + 0.1) * 10) / 10)
+    g += `<line x1="0" x2="${svgW}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.round(v * 10) % 5 === 0 ? 1.2 : .6}" opacity=".9"/>`;
+  if (hlIdx >= 0 && hlIdx < ncol) g += `<rect x="${hlIdx * W + 1}" y="${top}" width="${W - 2}" height="${TH}" fill="none" stroke="var(--pri2)" stroke-width="2" rx="6"/>`;
+  const rise = c.rise;
+  if (rise) {
+    const x1 = Math.min(...rise.covIdx) * W + 3, endK = c.closeIdx != null ? c.closeIdx : Math.min(c.lastIdx, rise.pth + 3);
+    g += `<line x1="${x1}" x2="${(endK + 1) * W - 3}" y1="${y(rise.cov / 100)}" y2="${y(rise.cov / 100)}" stroke="var(--pri2)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  }
+  let path = '', prev = false;
+  c.days.forEach((d, k) => { if (d.temp != null && !d.excluded && !d.outOfRange) { path += (prev ? 'L' : 'M') + x(k) + ' ' + y(d.temp).toFixed(1); prev = true; } });
+  if (path) g += `<path d="${path}" fill="none" stroke="var(--rose)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const highs = rise && rise.highs ? rise.highs : [];
+  c.days.forEach((d, k) => {
+    if (d.temp == null) return;
+    const vy = d.outOfRange ? (d.temp > hi ? top + 6 : top + TH - 6) : y(d.temp);
+    const pop = opts.pop === d.date ? ' class="pop"' : '';
+    if (d.excluded || d.outOfRange) g += `<circle${pop} cx="${x(k)}" cy="${vy}" r="5" fill="var(--surf)" stroke="var(--ink2)" stroke-width="1.6"/><text x="${x(k)}" y="${vy - 9}" text-anchor="middle" font-size="10" fill="var(--ink2)">( )</text>`;
+    else g += `<circle${pop} cx="${x(k)}" cy="${vy}" r="5" fill="var(--surf)" stroke="var(--rose)" stroke-width="2.6"/>`;
+    const hi_ = highs.indexOf(k);
+    if (hi_ >= 0) g += `<text x="${x(k)}" y="${vy - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--pri2)">${hi_ + 1}</text>`;
+  });
+  if (!vals.length) g += `<text x="${Math.min(svgW, 360) / 2}" y="${top + TH / 2}" text-anchor="middle" font-size="13" fill="var(--ink2)">La courbe se dessine dès la première température</text>`;
+  let yy = top + TH;
+  const mucusLab = d => !d.known ? '' : d.rank >= 4 ? 'S+' : d.rank >= 3 ? 'S' : d.asp === 'Ej' ? 'Ej' : d.rank >= 2 ? 'f' : d.rank >= 1 ? 'Ø' : 't';
+  for (const [name, h] of rows) {
+    for (let k = 0; k < ncol; k++) {
+      const d = c.days[k], cx = x(k), cy = yy + h / 2 + 4;
+      if (name === 'date') {
+        const date = D.add(c.start, k);
+        g += `<text x="${cx}" y="${yy + 14}" text-anchor="middle" font-size="12" font-weight="800" fill="${d ? 'var(--ink)' : 'var(--ink2)'}">${k + 1}</text><text x="${cx}" y="${yy + (compact ? 26 : 28)}" text-anchor="middle" font-size="9.5" fill="var(--ink2)">${date.slice(8)}/${date.slice(5, 7)}</text>`;
+      } else if (!d) continue;
+      else if (name === 'bleeding' && d.bleed) g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="11" fill="var(--rose)">${'●'.repeat(Math.min(3, Math.ceil(d.bleed * 3 / 4)))}</text>`;
+      else if (name === 'mucus' && d.known) g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="12" font-weight="800" fill="${d.rank >= 3 ? 'var(--pri2)' : 'var(--ink2)'}">${mucusLab(d)}</text>`;
+      else if (name === 'peak' && c.peak) {
+        const off = k - c.peak.p;
+        if (off === 0) g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--pri2)">JS</text>`;
+        else if (off >= 1 && off <= 3) g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="11" fill="var(--pri2)">${off}</text>`;
+      }
+      else if (name === 'cervix' && d.cervix) g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="11" fill="var(--ink2)">${{ bas: '▁', moyen: '▃', haut: '▅' }[d.cervix.position] || '·'}</text>`;
+      else if (name === 'intercourse' && d.sex && d.sex !== 'aucun') g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="12" fill="var(--rose)">${d.sex === 'protege' ? '♡' : '♥'}</text>`;
+      else if (name === 'context' && d.factors.length) g += `<circle cx="${cx}" cy="${cy - 4}" r="4" fill="var(--warn)"/>`;
+      else if (name === 'notes' && d.note) g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="11" fill="var(--ink2)">✎</text>`;
+    }
+    g += `<line x1="0" x2="${svgW}" y1="${yy}" y2="${yy}" stroke="var(--line)"/>`;
+    yy += h;
+  }
+  if (!compact) for (let k = 0; k < Math.min(ncol, c.lastIdx + 1); k++) g += `<rect x="${k * W}" y="0" width="${W}" height="${totalH}" fill="transparent" data-day="${D.add(c.start, k)}" style="cursor:pointer"/>`;
+  let ax = ''; for (let v = Math.ceil(lo * 10) / 10; v <= hi + 1e-9; v = Math.round((v + 0.1) * 10) / 10) if (Math.round(v * 10) % 2 === 0) ax += `<text x="38" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="var(--ink2)">${v.toFixed(1).replace('.', ',')}</text>`;
+  let ay = top + TH; rows.forEach(([n, h]) => { const lab = { date: 'Jour', bleeding: 'Sang', mucus: 'Glaire', peak: 'JS', cervix: 'Col', intercourse: 'Rapp.', context: 'Ctx', notes: 'Note' }[n]; ax += `<text x="38" y="${ay + h / 2 + 4}" text-anchor="end" font-size="10" font-weight="700" fill="var(--ink2)">${lab}</text>`; ay += h; });
+  const focus = hlIdx >= 0 ? hlIdx : 0;
+  const scrollTo = Math.max(0, (focus - (compact ? 7 : 5)) * W);
+  return `<div class="chartwrap${compact ? ' compact' : ''}"><svg width="42" height="${totalH}" aria-hidden="true">${ax}</svg>
+  <div class="chartscroll" data-scroll="${scrollTo}"><svg width="${svgW}" height="${totalH}" role="img" aria-label="Courbe de température du cycle ${c.number}">${g}</svg></div></div>`;
+}
+function applyScroll(root = document) { root.querySelectorAll('.chartscroll[data-scroll]').forEach(sc => { sc.scrollLeft = +sc.dataset.scroll; }); }
+const LEGEND = () => `<div class="legend">${Object.values(PH).map(([l, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join('')}</div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--st-fert)"></i>Fertile</span><span><i style="background:var(--st-tres)"></i>Très fertile</span><span><i style="background:var(--st-inf)"></i>Infertile</span><span><i style="background:var(--st-att)"></i>À compléter</span><span><i style="border:2px dashed var(--pri2)"></i>Ligne de base</span></div>`;
+
+function viewChart(an) {
+  if (!an.cycles.length) return '<h1>Courbe</h1><p class="muted">Aucun cycle pour l\'instant.</p>';
+  if (chartCi == null || chartCi >= an.cycles.length) chartCi = an.cycles.length - 1;
+  const c = an.cycles[chartCi];
+  const kv = [
+    ['Durée', c.finished ? c.length + ' j' : 'en cours'],
+    ['Jour Sommet', c.peak && c.peak.status !== 'cancelled' ? 'J' + (c.peak.p + 1) + (c.peak.status === 'pending' ? ' ?' : '') : '—'],
+    ['1re temp. haute', c.pthCd ? 'J' + c.pthCd : '—'],
+    ['Infertile dès', c.closeIdx != null ? 'J' + (c.closeIdx + 1) + ' soir' : '—'],
+    ['Phase lutéale', c.luteal ? c.luteal + ' j' : '—'],
+    ['Objectif', { eviter: 'Éviter', concevoir: 'Concevoir', observer: 'Observer' }[c.objective]]
+  ];
+  return `
+  <div class="cnav"><button class="x" data-act="cprev" aria-label="Cycle précédent" ${chartCi === 0 ? 'disabled style="opacity:.35"' : ''}>${IC.l}</button>
+  <div class="sp" style="text-align:center"><h1 style="font-size:28px">Cycle ${c.number}</h1><div class="muted small">${esc(fmtShort(c.start))} – ${c.finished ? esc(fmtShort(c.end)) : 'aujourd\'hui'}</div></div>
+  <button class="x" data-act="cnext" aria-label="Cycle suivant" ${chartCi === an.cycles.length - 1 ? 'disabled style="opacity:.35"' : ''}>${IC.r}</button></div>
+  ${chartSVG(c, an)}
+  ${LEGEND()}
+  <p class="hint">Touchez une colonne pour voir ou corriger le jour. Les points creux entre parenthèses sont exclus du calcul.</p>
+  <section class="card"><div class="kv">${kv.map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+  ${!c.finished && c.needs.length ? `<ul class="why">${c.needs.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</section>`;
+}
+
+// ===== Calendrier =====
+function viewCal(an) {
+  const t = today();
+  if (!calMonth) calMonth = t.slice(0, 8) + '01';
+  const first = calMonth, dow = (new Date(D.parse(first)).getUTCDay() + 6) % 7;
+  const nDays = D.diff(first, D.add(D.fmt(Date.UTC(+first.slice(0, 4), +first.slice(5, 7), 1)), 0));
+  const estStart = an.nextPeriod, est = new Set();
+  if (estStart) for (let i = 0; i < 5; i++) est.add(D.add(estStart, i));
+  let cells = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(h => `<div class="h">${h}</div>`).join('');
+  for (let i = 0; i < dow; i++) cells += '<button class="out" tabindex="-1" aria-hidden="true"></button>';
+  for (let i = 0; i < nDays; i++) {
+    const date = D.add(first, i), info = an.byDate[date];
+    const r = S.days[date] || {};
+    let cls = '', style = '', inner = '';
+    if (date > t) { cls = est.has(date) ? 'future est' : 'future'; }
+    else if (info) {
+      const cyc = an.cycles[info.cycle];
+      style = `background:${PH[info.phase][1]}`;
+      inner += `<span class="st" style="background:${statusView(info.status, cyc.objective).c}"></span>`;
+      if (r.bleeding && r.bleeding.status === 'ok' && r.bleeding.level !== 'aucun') inner += '<span class="dr"></span>';
+      if (essentialMissing(date).length && date >= (S.settings.installDate || date)) inner += '<span class="todo"></span>';
+    }
+    if (date === t) cls += ' today';
+    const lab = fmtLong(date) + (info ? ', cycle ' + (info.cycle + 1) + ' jour ' + info.cd : '');
+    cells += `<button class="${cls}" style="${style}" ${date <= t ? `data-day="${date}"` : 'tabindex="-1"'} aria-label="${esc(lab)}">${i + 1}${inner}</button>`;
+  }
+  return `
+  <div class="cnav"><button class="x" data-act="mprev" aria-label="Mois précédent">${IC.l}</button><h1 class="sp" style="text-align:center;font-size:28px;text-transform:capitalize">${esc(fmtMonth(first))}</h1><button class="x" data-act="mnext" aria-label="Mois suivant">${IC.r}</button></div>
+  <section class="card"><div class="cal">${cells}</div></section>
+  <div class="legend">${Object.values(PH).map(([l, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join('')}<span><i style="border:2px dashed var(--rose)"></i>Règles estimées</span></div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--st-fert);height:6px"></i>Fertile</span><span><i style="background:var(--st-tres);height:6px"></i>Très fertile</span><span><i style="background:var(--st-inf);height:6px"></i>Infertile</span><span><i style="background:var(--warn);border-radius:50%;width:8px;height:8px"></i>À compléter</span></div>
+  <p class="hint">Touchez un jour passé pour le consulter ou le compléter. Les jours à venir ne reçoivent jamais de statut « infertile ».</p>`;
+}
+
+// ===== Réglages =====
+function chips(group, opts, cur, multi) {
+  return `<div class="chips" data-group="${group}" ${multi ? 'data-multi="1"' : ''}>${opts.map(([v, l, s]) => `<button class="chip ${s ? 'wide' : ''}" data-val="${esc(v)}" aria-pressed="${multi ? (cur || []).includes(v) : cur === v}">${esc(l)}${s ? `<small>${esc(s)}</small>` : ''}</button>`).join('')}</div>`;
+}
+function viewSettings(an) {
+  const c = an.current;
+  const st = S.settings;
+  const hist = an.cycles.slice().reverse().map(cy => `<tr><td>${cy.number}</td><td>${esc(fmtShort(cy.start))}</td><td>${cy.finished ? cy.length + ' j' : 'en cours'}</td><td>${cy.peak && cy.peak.status !== 'cancelled' ? 'J' + (cy.peak.p + 1) : '—'}</td><td>${cy.pthCd ? 'J' + cy.pthCd : '—'}</td><td>${cy.luteal ? cy.luteal + ' j' : '—'}</td><td>${cy.index > 0 ? (confirmDel === cy.start ? `<button class="btn danger sm" data-act="delcycle" data-start="${cy.start}">Confirmer</button>` : `<button class="x" style="width:36px;height:36px" data-act="askdel" data-start="${cy.start}" aria-label="Retirer le début du cycle ${cy.number}">${IC.x}</button>`) : ''}</td></tr>`).join('');
+  return `
+  <h1>Réglages</h1>
+  <section class="card"><h2>Cycle en cours</h2>
+    <div class="grp">Objectif de ce cycle</div>
+    ${chips('set-objective', [['eviter', 'Éviter une grossesse'], ['concevoir', 'Concevoir'], ['observer', 'Observer']], c ? c.objective : st.objectiveDefault)}
+    <div class="grp">Voie de mesure</div>
+    ${chips('set-route', [['buccale', 'Buccale'], ['vaginale', 'Vaginale'], ['rectale', 'Rectale']], st.route)}
+    <div class="field"><label for="usual">Heure habituelle de mesure</label><input type="time" id="usual" value="${esc(st.usualTime || '06:30')}"></div>
+  </section>
+  <section class="card"><h2>Observations</h2>
+    <div class="field"><span>Palpation du col<br><span class="tiny muted">Conseillée après quelques cycles d'expérience</span></span><label class="switch"><input type="checkbox" id="optCervix" ${st.cervixEnabled ? 'checked' : ''} aria-label="Palpation du col"><span></span></label></div>
+    <div class="field"><span>Suivi des rapports</span><label class="switch"><input type="checkbox" id="optSex" ${st.intercourseEnabled ? 'checked' : ''} aria-label="Suivi des rapports"><span></span></label></div>
+  </section>
+  <section class="card"><h2>Mes données</h2>
+    <p class="muted small">Tout reste sur votre iPhone, rien n'est envoyé. Sauvegardez régulièrement : supprimer l'application efface les données.</p>
+    <div class="row"><button class="btn ghost sm" data-act="export">Exporter (JSON)</button><button class="btn ghost sm" data-act="csv">Exporter (CSV)</button><label class="btn line sm" style="display:inline-flex;align-items:center">Importer<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
+    ${exportText != null ? `<p class="hint">Si le téléchargement ne démarre pas, copiez ce texte et collez-le dans une note ou un e-mail :</p><textarea readonly id="exportArea">${esc(exportText)}</textarea><button class="btn ghost sm" data-act="copy">Copier</button>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn line sm" data-act="demo">Charger des données de démonstration</button>
+    ${confirmReset ? '<button class="btn danger sm" data-act="reset2">Confirmer : tout effacer</button>' : '<button class="btn danger sm" data-act="reset">Tout effacer</button>'}</div>
+  </section>
+  <section class="card"><h2>Mes cycles</h2>
+    <div class="scroll"><table class="tbl"><thead><tr><th>N°</th><th>Début</th><th>Durée</th><th>JS</th><th>PTH</th><th>Lutéale</th><th></th></tr></thead><tbody>${hist}</tbody></table></div>
+    <p class="hint">${an.shortest ? `Cycle le plus court : ${an.shortest} j · le plus long : ${an.longest} j · ` : ''}${an.earliestPTH ? `1re température haute la plus précoce : J${an.earliestPTH}` : 'Aucune montée validée pour l\'instant'}. La croix fusionne un début de cycle saisi par erreur avec le cycle précédent.</p>
+  </section>
+  <section class="card"><h2>Aide</h2>
+    <details class="acc"><summary>Installer sur l'iPhone</summary><ol><li>Ouvrir l'adresse de l'application dans <b>Safari</b>.</li><li>Toucher le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisir <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Toujours ouvrir l'application depuis cette icône : c'est là que les données sont conservées.</li></ol></details>
+    <details class="acc"><summary>Recevoir un rappel chaque jour</summary><ol><li>Ouvrir l'app <b>Raccourcis</b> → onglet <b>Automatisation</b> → <b>+</b>.</li><li>Choisir <b>Heure de la journée</b>, régler l'heure (par ex. 7 h 00), <b>Quotidiennement</b>, <b>Exécuter immédiatement</b>.</li><li>Ajouter l'action <b>Ouvrir l'URL</b> avec l'adresse de l'application (ou <b>Afficher une notification</b> « Ma température »).</li><li>Faire de même à 21 h pour la glaire, si vous le souhaitez.</li></ol></details>
+    <details class="acc"><summary>Comment l'application calcule</summary>
+      <p><b>Température :</b> une montée est validée quand 3 températures consécutives dépassent les 6 précédentes, la 3e d'au moins 0,20 °C. Sinon, il faut une 4e température haute, ou une seule retombée est tolérée si la dernière atteint +0,20 °C.</p>
+      <p><b>Jour Sommet (JS) :</b> dernier jour de glaire crémeuse ou filante, suivi d'un jour sans glaire fertile. Il est confirmé par 3 jours sans glaire fertile.</p>
+      <p><b>Fin de la fenêtre :</b> le soir du jour où les deux conditions sont réunies : JS + 3 jours, et 3 températures hautes après le JS. Sans JS exploitable, il faut 5 températures hautes.</p>
+      <p><b>Début de la fenêtre :</b> ce qui arrive en premier : le 6e jour (règle des 5 jours), ou, après 12 cycles, la 1re température haute la plus précoce moins 8, ou le premier signe d'humidité ou de glaire.</p>
+      <p><b>Test du verre d'eau :</b> en cas de doute, la glaire fertile s'agglutine et coule dans un verre d'eau, contrairement aux pertes ou au sperme qui se dissolvent.</p></details>
+    <details class="acc"><summary>À propos</summary><p>Cette application aide à appliquer la symptothermie (Sensiplan et « La Symptothermie complète »). Elle n'est pas un dispositif médical. La fiabilité contraceptive dépend de la rigueur des observations ; l'accompagnement d'une conseillère est recommandé pendant les premiers cycles. Version de test 0.2.</p></details>
+  </section>`;
+}
+
+// ===== Feuille de saisie =====
+function openSheet(date, steps, mode) {
+  if (!steps.length) steps = stepList();
+  sheet = { date, steps, i: 0, mode, err: null, confirm: null, pop: null };
+  $('#sheet').classList.add('open'); $('#sheet').setAttribute('aria-hidden', 'false');
+  renderSheet();
+}
+function closeSheet() { sheet = null; $('#sheet').classList.remove('open'); $('#sheet').setAttribute('aria-hidden', 'true'); render(); }
+function lastTemp(date) {
+  for (let i = 1; i < 40; i++) { const r = S.days[D.add(date, -i)]; if (r && r.temp && r.temp.status === 'ok' && r.temp.value != null && !r.temp.excluded) return roundTemp(r.temp.value); }
+  return 36.4;
+}
+function stepBody(key, date) {
+  const r = (S.days[date] || {})[key] || {};
+  const ok = r.status === 'ok';
+  if (key === 'temp') {
+    const ctx = (S.days[date] || {}).context; const perturbed = ctx && ctx.status === 'ok' && (ctx.factors || []).some(f => f !== 'autre');
+    return `<h2>${IC.temp}Température</h2><p class="muted small" style="margin:0">Au réveil, avant de vous lever, toujours par la même voie (${esc(S.settings.route || 'buccale')}).</p>
+    <div class="tempbox"><button class="round" data-act="tminus" aria-label="Moins 0,05">−</button><input id="tval" inputmode="decimal" autocomplete="off" placeholder="${fmtT(lastTemp(date))}" value="${ok && r.value != null ? fmtT(r.value) : ''}" aria-label="Température en degrés"><button class="round" data-act="tplus" aria-label="Plus 0,05">+</button></div>
+    <p class="hint" id="thint" style="text-align:center">°C · arrondi au 0,05 le plus proche</p>
+    <div class="field"><label for="ttime">Heure de la prise</label><input type="time" id="ttime" value="${esc(ok && r.time ? r.time : (S.settings.usualTime || '06:30'))}"></div>
+    <div class="field"><span>Valeur perturbée<br><span class="tiny muted">Exclue du calcul (mise entre parenthèses)</span></span><label class="switch"><input type="checkbox" id="texcl" ${ok && r.excluded ? 'checked' : ''} aria-label="Valeur perturbée"><span></span></label></div>
+    ${perturbed ? '<p class="hint">Un facteur perturbant est noté ce jour. Si la valeur vous paraît anormalement haute, vous pouvez l\'exclure.</p>' : ''}`;
+  }
+  if (key === 'mucus') return `<h2>${IC.mucus}Glaire cervicale</h2><p class="muted small" style="margin:0">Retenez la meilleure qualité observée dans la journée.</p>
+    <div class="grp">Sensation à la vulve</div>${chips('sensation', [['t', 'Sèche', 'rêche, démangeaisons'], ['Ø', 'Rien ressenti', ''], ['f', 'Humide', ''], ['S+', 'Mouillée', 'glissante, lubrifiée']], ok ? r.sensation : null)}
+    <div class="grp">Aspect (papier, doigts)</div>${chips('aspect', [['Ø', 'Rien vu', ''], ['S', 'Crémeuse', 'épaisse, blanchâtre, peu élastique'], ['S+', 'Filante', 'transparente, élastique, blanc d\'œuf'], ['Ej', 'Collante', 'grumeleuse, cassante, jaunâtre']], ok ? r.aspect : null)}
+    <details class="help"><summary>Un doute ? Le test du verre d'eau</summary>Déposez la sécrétion dans un verre d'eau : la glaire fertile reste groupée et coule au fond ; les pertes, une mycose ou le sperme se dissolvent.</details>`;
+  if (key === 'cervix') return `<h2>${IC.cervix}Col de l'utérus</h2><p class="muted small" style="margin:0">Toujours à la même heure et dans la même position.</p>
+    <div class="grp">Position</div>${chips('position', [['bas', 'Bas'], ['moyen', 'Moyen'], ['haut', 'Haut']], ok ? r.position : null)}
+    <div class="grp">Ouverture</div>${chips('opening', [['ferme', 'Fermé'], ['entrouvert', 'Entrouvert'], ['ouvert', 'Ouvert']], ok ? r.opening : null)}
+    <div class="grp">Consistance</div>${chips('firmness', [['ferme', 'Ferme', 'comme le bout du nez'], ['mou', 'Mou', 'comme les lèvres']], ok ? r.firmness : null)}`;
+  if (key === 'bleeding') {
+    let conf = '';
+    if (sheet.confirm) conf = `<div class="alert ${sheet.confirm.closed ? '' : 'rose'}" style="margin-top:14px">${sheet.confirm.closed ? '<b>Début de vos règles ?</b> Un nouveau cycle peut commencer aujourd\'hui.' : '<b>Attention :</b> aucune montée de température n\'a été confirmée dans ce cycle. Il peut s\'agir d\'un saignement intermédiaire. Si ce sont bien vos règles, le nouveau cycle n\'aura pas de jours infertiles en début de cycle.'}
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-act="newcycle">${sheet.confirm.closed ? 'Oui, nouveau cycle' : 'Ce sont mes règles'}</button><button class="btn line sm" data-act="nonewcycle">${sheet.confirm.closed ? 'Non' : 'Saignement intermédiaire'}</button></div></div>`;
+    return `<h2>${IC.bleeding}Saignements</h2>${chips('level', [['aucun', 'Aucun'], ['spotting', 'Spotting'], ['leger', 'Léger'], ['moyen', 'Moyen'], ['abondant', 'Abondant']], ok ? r.level : 'aucun')}${conf}`;
+  }
+  if (key === 'intercourse') return `<h2>${IC.intercourse}Rapports</h2>${chips('value', [['aucun', 'Aucun'], ['protege', 'Protégé', 'préservatif, diaphragme…'], ['non-protege', 'Non protégé', 'y compris retrait']], ok ? r.value : 'aucun')}
+    <p class="hint">Facultatif. Utile pour dater une conception ou relire un cycle. Reste sur votre téléphone.</p>`;
+  if (key === 'context') return `<h2>${IC.context}Contexte</h2><p class="muted small" style="margin:0">Ce qui peut fausser la température. Ne rien cocher si tout était normal.</p>
+    <div class="grp">Perturbations</div>${chips('factors', PERTURB, ok ? r.factors : [], true)}
+    <div class="field"><label for="cmed">Médicament</label><input type="text" id="cmed" value="${esc(ok ? r.medication || '' : '')}" placeholder="facultatif"></div>
+    <div class="grp">Signes ressentis</div>${chips('secondary', SECOND, ok ? r.secondary : [], true)}`;
+  if (key === 'notes') return `<h2>${IC.notes}Observations</h2><textarea id="ntext" placeholder="Ce que vous voulez garder en mémoire pour ce jour…">${esc(ok ? r.text || '' : '')}</textarea>`;
+  return '';
+}
+function renderSheet() {
+  if (!sheet) return;
+  const key = sheet.steps[sheet.i], past = sheet.date < today();
+  const dots = sheet.steps.map((s, i) => `<i class="${i === sheet.i ? 'on' : ''}"></i>`).join('');
+  const an = analyzeAll(S, today()); const cyc = cycleOf(an, sheet.date);
+  let live = '';
+  if (cyc) {
+    const k = D.diff(cyc.start, sheet.date), dd = cyc.days[k];
+    const sv = dd ? statusView(dd.status, cyc.objective) : null;
+    live = `<div class="live">${chartSVG(cyc, an, { compact: true, hl: sheet.date, pop: sheet.pop })}
+      ${sv ? `<div class="livest"><i style="background:${sv.c}"></i><b>J${k + 1}</b> · ${esc(sv.l)}${dd && PH[dd.phase] ? ' · ' + esc(PH[dd.phase][0]) : ''}${sheet.pop ? `<span class="upd">courbe mise à jour${dd && dd.temp != null && sheet.steps[sheet.i - 1] === 'temp' ? ' · ' + fmtT(dd.temp) + ' °C' : ''}</span>` : ''}</div>` : ''}</div>`;
+  }
+  $('#sheetIn').innerHTML = `
+  <div class="sh-head"><div class="sp"><div class="disp" style="font-size:17px">${esc(sheet.date === today() ? 'Aujourd\'hui' : fmtLong(sheet.date))}</div><div class="dots" style="margin-top:6px">${dots}</div></div><button class="x" data-act="close" aria-label="Fermer">${IC.x}</button></div>
+  ${live}
+  <div class="sh-body">${stepBody(key, sheet.date)}${sheet.err ? `<p class="err">${esc(sheet.err)}</p>` : ''}</div>
+  <div class="sh-foot">${sheet.confirm ? '' : `<button class="btn full" data-act="ok">Valider</button>
+    <div class="row"><button class="btn line sm" data-act="later">${past ? 'Passer' : 'Plus tard aujourd\'hui'}</button><button class="btn line sm" data-act="na">Non renseigné ce jour</button></div>`}
+    ${sheet.i > 0 && !sheet.confirm ? '<button class="link" data-act="back">← Étape précédente</button>' : ''}</div>`;
+  applyScroll($('#sheetIn'));
+  const tv = $('#tval');
+  if (tv) { tv.addEventListener('input', tempHint); tempHint(); }
+}
+function tempHint() {
+  const v = parseTemp($('#tval').value), h = $('#thint'); if (!h) return;
+  if (v == null) { h.textContent = '°C · arrondi au 0,05 le plus proche'; return; }
+  const r = roundTemp(v);
+  h.textContent = r > MAX_T ? 'Au-delà de 37,50 °C : considérée comme fièvre, non prise en compte' : r < MIN_T ? 'Valeur très basse : non prise en compte dans le calcul' : `Retenue : ${fmtT(r)} °C`;
+}
+function selected(group) { const el = document.querySelector(`#sheetIn [data-group="${group}"]`); if (!el) return null; const on = [...el.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.val); return el.dataset.multi ? on : (on[0] ?? null); }
+function setDay(date, key, val) { S.days[date] = S.days[date] || {}; S.days[date][key] = val; save(); }
+
+function cycleOf(an, date) { for (let i = an.cycles.length - 1; i >= 0; i--) if (an.cycles[i].start <= date) return an.cycles[i]; return null; }
+
+function submitStep(action) {
+  const key = sheet.steps[sheet.i], date = sheet.date;
+  sheet.err = null;
+  if (action === 'later') {
+    if (date >= today()) setDay(date, key, { ...((S.days[date] || {})[key] || {}), status: 'later' });
+    return nextStep();
+  }
+  if (action === 'na') { setDay(date, key, { status: 'na' }); return nextStep(); }
+  let val;
+  if (key === 'temp') {
+    const raw = $('#tval').value.trim(); const v = parseTemp(raw);
+    if (v == null) { sheet.err = 'Saisissez une température, ou choisissez « Non renseigné ce jour ».'; return renderSheet(); }
+    if (v < 34 || v > 43) { sheet.err = 'Cette valeur semble erronée.'; return renderSheet(); }
+    val = { value: v, time: $('#ttime').value || null, excluded: $('#texcl').checked, status: 'ok' };
+  } else if (key === 'mucus') {
+    const s = selected('sensation'), a = selected('aspect');
+    if (!s && !a) { sheet.err = 'Choisissez au moins une sensation ou un aspect.'; return renderSheet(); }
+    val = { sensation: s, aspect: a, status: 'ok' };
+  } else if (key === 'cervix') {
+    const p = selected('position'), o = selected('opening'), f = selected('firmness');
+    if (!p && !o && !f) { sheet.err = 'Choisissez au moins un critère.'; return renderSheet(); }
+    val = { position: p, opening: o, firmness: f, status: 'ok' };
+  } else if (key === 'bleeding') {
+    const l = selected('level') || 'aucun';
+    val = { level: l, status: 'ok' };
+    setDay(date, key, val); sheet.pop = date;
+    if (l === 'moyen' || l === 'abondant') {
+      const an = analyzeAll(S, today()); const c = cycleOf(an, date);
+      if (c && c.start !== date) {
+        const k = D.diff(c.start, date);
+        if (k >= 10) { sheet.confirm = { closed: c.closeIdx != null && c.closeIdx < k }; return renderSheet(); }
+      }
+    }
+    return nextStep();
+  } else if (key === 'intercourse') val = { value: selected('value') || 'aucun', status: 'ok' };
+  else if (key === 'context') val = { factors: selected('factors'), secondary: selected('secondary'), medication: $('#cmed').value.trim(), status: 'ok' };
+  else if (key === 'notes') val = { text: $('#ntext').value.trim(), status: 'ok' };
+  setDay(date, key, val);
+  sheet.pop = date;
+  nextStep();
+}
+function nextStep() {
+  sheet.confirm = null;
+  if (sheet.i < sheet.steps.length - 1) { sheet.i++; renderSheet(); $('.sh-body') && ($('.sh-body').scrollTop = 0); }
+  else {
+    const done = sheet.date; homePop = sheet.pop || null; closeSheet();
+    toast(done === today() ? 'Journée enregistrée' : 'Jour enregistré');
+    if (view === 'home') { const cc = document.querySelector('.chartcard'); if (cc) cc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    setTimeout(() => { homePop = null; }, 1500);
+  }
+}
+function newCycle(date) {
+  const an = analyzeAll(S, today()); const c = cycleOf(an, date);
+  S.cycles.push({ id: 'c' + Date.now(), startDate: date, objective: c ? c.objective : S.settings.objectiveDefault, route: S.settings.route });
+  save();
+  toast('Nouveau cycle commencé');
+}
+
+// ===== Onboarding =====
+function renderOnboarding() {
+  if (!ob) ob = { last: D.add(today(), -3), dur: 5, objective: 'eviter', route: 'buccale', usual: '06:30', situation: [], c26: 'inconnu', cervix: false, sex: true };
+  const art = `<svg class="art" viewBox="0 0 220 160" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#F7B9CC"/><stop offset="1" stop-color="#B79CED"/></linearGradient></defs>
+    <rect x="10" y="20" width="200" height="120" rx="26" fill="var(--surf)" stroke="var(--line)"/>
+    <rect x="22" y="34" width="44" height="92" rx="10" fill="#F5A3BB" opacity=".55"/><rect x="66" y="34" width="46" height="92" fill="#FCE4EC"/><rect x="112" y="34" width="26" height="92" fill="#D6C6F5"/><rect x="138" y="34" width="60" height="92" rx="10" fill="#FFF1C9"/>
+    <line x1="30" x2="132" y1="94" y2="94" stroke="#7B5CCB" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M30 100 L45 96 L60 102 L75 97 L90 99 L105 95 L120 98 L135 74 L150 70 L165 66 L180 68 L192 64" fill="none" stroke="url(#ga)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${[[30, 100], [60, 102], [90, 99], [120, 98], [135, 74], [150, 70], [165, 66], [192, 64]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4.5" fill="#fff" stroke="#E7809F" stroke-width="2.5"/>`).join('')}</svg>`;
+  const steps = [
+    () => `${art}<h1>Votre carnet de cycle</h1><p>Chaque jour, quelques touches : température, glaire, contexte. L'application trace votre courbe, situe les phases et vous montre la fenêtre fertile — en expliquant toujours pourquoi.</p>
+      <div class="alert">Cette application aide à appliquer la symptothermie ; elle n'est pas un dispositif médical. Sa fiabilité contraceptive dépend de la rigueur de vos observations. Un accompagnement par une conseillère est recommandé pendant les premiers mois.</div>
+      <div class="grow"></div><button class="btn full" data-ob="next">J'ai compris, commencer</button><button class="link" data-ob="demo" style="margin-top:6px">Essayer avec des données de démonstration</button>`,
+    () => `<h1>Vos dernières règles</h1><p class="muted">Le premier jour de saignement franc marque le début du cycle.</p>
+      <div class="field"><label for="oblast">Premier jour</label><input type="date" id="oblast" value="${ob.last}" max="${today()}"></div>
+      <div class="field"><label for="obdur">Durée approximative (jours)</label><input type="text" inputmode="numeric" id="obdur" value="${ob.dur}" style="width:80px;text-align:center"></div>
+      <div class="grow"></div><button class="btn full" data-ob="next">Continuer</button>`,
+    () => `<h1>Votre objectif</h1><p class="muted">Il vous sera redemandé à chaque nouveau cycle.</p>
+      ${chips('ob-objective', [['eviter', 'Éviter une grossesse', 'contraception symptothermique'], ['concevoir', 'Concevoir', 'repérer les jours les plus fertiles'], ['observer', 'Observer', 'mieux connaître mon cycle']], ob.objective)}
+      <div class="grow"></div><button class="btn full" data-ob="next">Continuer</button>`,
+    () => `<h1>Votre température</h1><p class="muted">Mesurez au réveil, toujours par la même voie, avec un thermomètre à 2 décimales.</p>
+      <div class="grp">Voie de mesure</div>${chips('ob-route', [['buccale', 'Buccale'], ['vaginale', 'Vaginale'], ['rectale', 'Rectale']], ob.route)}
+      <div class="field"><label for="obusual">Heure habituelle</label><input type="time" id="obusual" value="${ob.usual}"></div>
+      <div class="grow"></div><button class="btn full" data-ob="next">Continuer</button>`,
+    () => `<h1>Votre situation</h1>
+      <div class="grp">Cochez ce qui vous concerne</div>${chips('ob-situation', [['hormonal', 'Contraception hormonale arrêtée il y a moins de 3 mois'], ['postpartum', 'Accouchement récent ou allaitement'], ['perimeno', 'Plus de 40 ans, cycles qui changent']], ob.situation, true)}
+      <div class="grp">Vos cycles des 12 derniers mois ont-ils tous duré au moins 26 jours ?</div>${chips('ob-c26', [['oui', 'Oui'], ['non', 'Non'], ['inconnu', 'Je ne sais pas']], ob.c26)}
+      <p class="hint">Sans cette certitude, le premier cycle ne comptera aucun jour infertile en début de cycle.</p>
+      <div class="grow"></div><button class="btn full" data-ob="next">Continuer</button>`,
+    () => `<h1>Vos observations</h1>
+      <div class="field"><span>Palpation du col<br><span class="tiny muted">Facultatif, plutôt après quelques cycles</span></span><label class="switch"><input type="checkbox" id="obcervix" ${ob.cervix ? 'checked' : ''} aria-label="Palpation du col"><span></span></label></div>
+      <div class="field"><span>Suivi des rapports<br><span class="tiny muted">Facultatif</span></span><label class="switch"><input type="checkbox" id="obsex" ${ob.sex ? 'checked' : ''} aria-label="Suivi des rapports"><span></span></label></div>
+      <div class="alert" style="margin-top:18px">Pour installer l'application : dans Safari, bouton <b>Partager</b> → <b>Sur l'écran d'accueil</b>. Ouvrez-la toujours depuis cette icône.</div>
+      <div class="grow"></div><button class="btn full" data-ob="finish">C'est parti</button>`
+  ];
+  $('#root').innerHTML = `<div class="ob">${obStep > 0 ? `<button class="link" data-ob="back" style="align-self:flex-start">← Retour</button>` : ''}${steps[obStep]()}</div>`;
+}
+function readOb() {
+  const g = n => { const el = document.querySelector(`[data-group="${n}"]`); if (!el) return undefined; const on = [...el.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.val); return el.dataset.multi ? on : on[0]; };
+  if ($('#oblast')) ob.last = $('#oblast').value || ob.last;
+  if ($('#obdur')) ob.dur = Math.max(1, Math.min(10, parseInt($('#obdur').value) || 5));
+  if (g('ob-objective') !== undefined) ob.objective = g('ob-objective') || ob.objective;
+  if (g('ob-route') !== undefined) ob.route = g('ob-route') || ob.route;
+  if ($('#obusual')) ob.usual = $('#obusual').value || ob.usual;
+  if (g('ob-situation') !== undefined) ob.situation = g('ob-situation');
+  if (g('ob-c26') !== undefined) ob.c26 = g('ob-c26') || 'inconnu';
+  if ($('#obcervix')) { ob.cervix = $('#obcervix').checked; ob.sex = $('#obsex').checked; }
+}
+function finishOb() {
+  const t = today();
+  const last = ob.last > t ? t : ob.last;
+  S = { version: 1, settings: { objectiveDefault: ob.objective, route: ob.route, usualTime: ob.usual, cervixEnabled: ob.cervix, intercourseEnabled: ob.sex, installDate: t, lastBackupAt: null,
+    onboarding: { recentHormonal: ob.situation.includes('hormonal'), postpartum: ob.situation.includes('postpartum'), perimenopause: ob.situation.includes('perimeno'), cyclesAtLeast26: ob.c26 } },
+    cycles: [{ id: 'c1', startDate: last, objective: ob.objective, route: ob.route }], days: {} };
+  const lv = ['abondant', 'abondant', 'moyen', 'moyen', 'leger', 'leger', 'spotting', 'spotting', 'spotting', 'spotting'];
+  for (let i = 0; i < ob.dur; i++) { const d = D.add(last, i); if (d > t) break; S.days[d] = { bleeding: { level: i === ob.dur - 1 && ob.dur > 2 ? 'leger' : lv[i], status: 'ok' } }; }
+  save(); view = 'home'; render(); setTimeout(autoPrompt, 400);
+}
+
+// ===== Démo =====
+function demoState() {
+  const t = today();
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const lens = [29, 27, 30], curDay = 16;
+  const curStart = D.add(t, -(curDay - 1));
+  const starts = []; let s = curStart; for (let i = lens.length - 1; i >= 0; i--) { s = D.add(s, -lens[i]); starts.unshift(s); }
+  const st = { version: 1, settings: { objectiveDefault: 'eviter', route: 'buccale', usualTime: '06:30', cervixEnabled: false, intercourseEnabled: true, installDate: starts[0], lastBackupAt: t, onboarding: { cyclesAtLeast26: 'oui' } }, cycles: [], days: {} };
+  const all = [...starts, curStart];
+  all.forEach((start, ci) => {
+    st.cycles.push({ id: 'c' + (ci + 1), startDate: start, objective: 'eviter', route: 'buccale' });
+    const len = ci < lens.length ? lens[ci] : curDay;
+    const peak = ci < lens.length ? lens[ci] - 15 : 14; // JS (jour du cycle)
+    const base = 36.28 + rnd() * 0.06;
+    for (let d = 1; d <= len; d++) {
+      const date = D.add(start, d - 1); const r = {};
+      if (d <= 5) r.bleeding = { level: ['abondant', 'abondant', 'moyen', 'leger', 'spotting'][d - 1], status: 'ok' };
+      else r.bleeding = { level: 'aucun', status: 'ok' };
+      let sens, asp;
+      if (d <= 5) { sens = null; asp = null; }
+      else if (d < peak - 4) { sens = 't'; asp = 'Ø'; }
+      else if (d < peak - 2) { sens = 'f'; asp = 'Ø'; }
+      else if (d < peak) { sens = 'f'; asp = 'S'; }
+      else if (d === peak) { sens = 'S+'; asp = 'S+'; }
+      else if (d <= peak + 2) { sens = 'Ø'; asp = 'Ej'; }
+      else { sens = 'Ø'; asp = 'Ø'; }
+      if (d === peak - 1) { sens = 'S+'; asp = 'S+'; }
+      if (asp || sens) r.mucus = { sensation: sens, aspect: asp, status: 'ok' };
+      if (d >= 5 && !(ci === lens.length && d === curDay)) {
+        let v = d <= peak ? base + (rnd() - 0.5) * 0.08 : base + 0.34 + (rnd() - 0.4) * 0.08;
+        if (d === peak + 1) v = base + 0.22;
+        if (ci < lens.length && d === len) v = base + 0.1;
+        let excluded = false, factors = [];
+        if (ci === 1 && d === 9) { v = base + 0.4; excluded = true; factors = ['alcool', 'tard']; }
+        r.temp = { value: Math.round(v * 100) / 100, time: '06:' + String(20 + Math.floor(rnd() * 25)).padStart(2, '0'), excluded, status: 'ok' };
+        r.context = { factors, secondary: d === peak ? ['douleur'] : [], medication: '', status: 'ok' };
+      }
+      if ([3, 8, 20, 24].includes(d) && d <= len) r.intercourse = { value: d === 8 ? 'protege' : 'non-protege', status: 'ok' };
+      else r.intercourse = { value: 'aucun', status: 'ok' };
+      if (ci === 1 && d === 9) r.notes = { text: 'Soirée chez des amis, couchée à 2 h', status: 'ok' };
+      st.days[date] = r;
+    }
+  });
+  // aujourd'hui : laisser la température à saisir pour tester les pop-ups
+  const tr = st.days[t]; if (tr) { delete tr.temp; delete tr.context; delete tr.notes; tr.mucus && (tr.mucus.status = 'later'); }
+  return st;
+}
+
+// ===== Export =====
+function download(name, text, type) {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); } catch (e) { }
+}
+function toCSV() {
+  const rows = [['date', 'temperature', 'heure', 'exclue', 'sensation', 'aspect', 'col_position', 'col_ouverture', 'col_consistance', 'saignements', 'rapports', 'perturbations', 'signes', 'notes']];
+  Object.keys(S.days).sort().forEach(d => { const r = S.days[d]; const ok = x => x && x.status === 'ok';
+    rows.push([d, ok(r.temp) ? r.temp.value : '', ok(r.temp) ? r.temp.time || '' : '', ok(r.temp) && r.temp.excluded ? 'oui' : '', ok(r.mucus) ? r.mucus.sensation || '' : '', ok(r.mucus) ? r.mucus.aspect || '' : '', ok(r.cervix) ? r.cervix.position || '' : '', ok(r.cervix) ? r.cervix.opening || '' : '', ok(r.cervix) ? r.cervix.firmness || '' : '', ok(r.bleeding) ? r.bleeding.level : '', ok(r.intercourse) ? r.intercourse.value : '', ok(r.context) ? (r.context.factors || []).join('|') : '', ok(r.context) ? (r.context.secondary || []).join('|') : '', ok(r.notes) ? r.notes.text : '']); });
+  return rows.map(r => r.map(v => /[;"\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(';')).join('\n');
+}
+
+// ===== Auto-proposition des pop-ups =====
+function autoPrompt() {
+  if (!S || sheet) return;
+  const t = today(); const an = analyzeAll(S, t); if (!an.current) return;
+  const miss = missing(t); if (!miss.length) return;
+  let last = 0; try { last = +sessionStorage.getItem('symptho.lastPrompt') || 0; } catch (e) { }
+  if (Date.now() - last < 15 * 60 * 1000) return;
+  try { sessionStorage.setItem('symptho.lastPrompt', String(Date.now())); } catch (e) { }
+  openSheet(t, orderSteps(miss), 'auto');
+}
+
+// ===== Événements =====
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, rect[data-day], .bd'); if (!b) return;
+  // puces
+  if (b.classList.contains('chip')) {
+    const grp = b.closest('[data-group]'); if (!grp) return;
+    if (grp.dataset.multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    else { const was = b.getAttribute('aria-pressed') === 'true'; grp.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', was && grp.closest('#sheetIn') ? 'false' : 'true'); }
+    const g = grp.dataset.group;
+    if (g === 'set-objective') { const an = analyzeAll(S, today()); const cur = an.current; if (cur) { S.cycles.find(x => x.startDate === cur.start).objective = b.dataset.val; } S.settings.objectiveDefault = b.dataset.val; save(); toast('Objectif mis à jour'); }
+    if (g === 'set-route') { S.settings.route = b.dataset.val; const an = analyzeAll(S, today()); if (an.current) S.cycles.find(x => x.startDate === an.current.start).route = b.dataset.val; save(); toast('Voie de mesure mise à jour'); }
+    return;
+  }
+  if (b.dataset.tab) { view = b.dataset.tab; confirmReset = false; confirmDel = null; exportText = null; render(); window.scrollTo(0, 0); return; }
+  if (b.dataset.ob) {
+    const a = b.dataset.ob;
+    if (a === 'demo') { S = demoState(); save(); view = 'home'; render(); toast('Données de démonstration chargées'); setTimeout(autoPrompt, 500); return; }
+    readOb();
+    if (a === 'next') obStep++; else if (a === 'back') obStep--; else if (a === 'finish') return finishOb();
+    renderOnboarding(); window.scrollTo(0, 0); return;
+  }
+  if (b.dataset.day) { const d = b.dataset.day; openSheet(d, stepList(), 'edit'); return; }
+  if (b.dataset.openStep) { const t = today(); const list = stepList(); openSheet(t, list, 'edit'); sheet.i = list.indexOf(b.dataset.openStep); renderSheet(); return; }
+  const act = b.dataset.act; if (!act) return;
+  switch (act) {
+    case 'close': return closeSheet();
+    case 'ok': return submitStep('ok');
+    case 'later': return submitStep('later');
+    case 'na': return submitStep('na');
+    case 'back': sheet.i = Math.max(0, sheet.i - 1); sheet.err = null; return renderSheet();
+    case 'tminus': case 'tplus': { const inp = $('#tval'); const v = parseTemp(inp.value) ?? lastTemp(sheet.date); inp.value = fmtT(Math.round((roundTemp(v) + (act === 'tplus' ? 0.05 : -0.05)) * 100) / 100); tempHint(); return; }
+    case 'newcycle': newCycle(sheet.date); return nextStep();
+    case 'nonewcycle': return nextStep();
+    case 'fill': { const t = today(); const miss = missing(t); openSheet(t, miss.length ? orderSteps(miss) : stepList(), 'manual'); return; }
+    case 'cprev': chartCi = Math.max(0, chartCi - 1); return render();
+    case 'cnext': chartCi++; return render();
+    case 'mprev': { const d = new Date(D.parse(calMonth)); calMonth = D.fmt(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1)); return render(); }
+    case 'mnext': { const d = new Date(D.parse(calMonth)); calMonth = D.fmt(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)); return render(); }
+    case 'export': { exportText = JSON.stringify(S); download('symptothermie-' + today() + '.json', exportText, 'application/json'); S.settings.lastBackupAt = today(); save(); render(); toast('Sauvegarde préparée'); return; }
+    case 'csv': { const csv = toCSV(); exportText = csv; download('symptothermie-' + today() + '.csv', '﻿' + csv, 'text/csv'); render(); return; }
+    case 'copy': { const ta = $('#exportArea'); try { navigator.clipboard.writeText(ta.value).then(() => toast('Copié'), () => { ta.select(); toast('Sélectionné : copiez-le'); }); } catch (err) { ta.select(); } return; }
+    case 'demo': S = demoState(); save(); chartCi = null; calMonth = null; view = 'home'; render(); toast('Données de démonstration chargées'); return;
+    case 'reset': confirmReset = true; return render();
+    case 'reset2': S = null; obStep = 0; ob = null; confirmReset = false; try { localStorage.removeItem(KEY); } catch (err) { } memStore = null; render(); return;
+    case 'askdel': confirmDel = b.dataset.start; return render();
+    case 'delcycle': S.cycles = S.cycles.filter(x => x.startDate !== b.dataset.start); confirmDel = null; save(); render(); toast('Début de cycle retiré'); return;
+  }
+});
+document.addEventListener('change', e => {
+  if (!S) return;
+  if (e.target.id === 'usual') { S.settings.usualTime = e.target.value; save(); toast('Heure enregistrée'); }
+  if (e.target.id === 'optCervix') { S.settings.cervixEnabled = e.target.checked; save(); }
+  if (e.target.id === 'optSex') { S.settings.intercourseEnabled = e.target.checked; save(); }
+  if (e.target.id === 'importFile' && e.target.files[0]) {
+    const f = e.target.files[0]; const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.settings || !d.cycles || !d.days) throw 0; S = d; save(); chartCi = null; render(); toast('Données importées'); } catch (err) { toast('Fichier non reconnu'); } };
+    rd.readAsText(f);
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); if (e.key === 'Enter' && sheet && e.target.id === 'tval') { e.preventDefault(); submitStep('ok'); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S) { render(); autoPrompt(); } });
+
+render();
+setTimeout(autoPrompt, 600);
+if ('serviceWorker' in navigator && window.self === window.top && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(() => { }); }
+
+}
+</script>
+</body>
+</html>
